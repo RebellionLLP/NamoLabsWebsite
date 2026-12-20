@@ -1,15 +1,12 @@
 "use client";
 
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/site-content";
-import { EASE, Lines, Reveal } from "./ui";
+import { Arrow, EASE, Lines, Reveal } from "./ui";
 
 type Service = (typeof services)[number];
-
-// Page scroll (px) spent per pixel of sideways card travel on desktop.
-const SCROLL_PER_PX = 1.5;
 
 function Card({
   s,
@@ -78,129 +75,118 @@ function Intro({ className = "", id }: { className?: string; id?: string }) {
 
 export default function Services() {
   const [active, setActive] = useState(0);
-  const pinRef = useRef<HTMLDivElement>(null);
-  const viewRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [shift, setShift] = useState(0);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const rowRef = useRef<HTMLUListElement>(null);
+  const bar = useMotionValue(0);
+  const last = services.length - 1;
 
-  // How far the row has to travel so the last card ends at the right edge.
-  // The pinned section is exactly that much taller than the screen, so each
-  // pixel scrolled moves the row one pixel and the page lets go the moment
-  // the last card arrives.
+  // The row only moves when the visitor moves it: a sideways swipe or
+  // trackpad gesture, Shift + wheel, or the arrow buttons. Scrolling down
+  // the page never moves it.
+  const step = () => {
+    const el = rowRef.current;
+    const card = el?.querySelector("li");
+    return (card?.clientWidth ?? 1) + 8;
+  };
+
+  const onRowScroll = () => {
+    const el = rowRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const p = max > 0 ? el.scrollLeft / max : 0;
+    bar.set(p);
+    setEdge({ start: el.scrollLeft <= 2, end: el.scrollLeft >= max - 2 });
+    // At the far end the last card is active even if it cannot reach the left edge.
+    setActive(p >= 0.99 ? last : Math.min(last, Math.round(el.scrollLeft / step())));
+  };
+
   useEffect(() => {
-    const measure = () => {
-      const v = viewRef.current, t = trackRef.current;
-      if (!v || !t) return;
-      const last = t.lastElementChild as HTMLElement | null;
-      const pad = parseFloat(getComputedStyle(t).paddingRight) || 0;
-      const end = last ? last.offsetLeft + last.offsetWidth + pad : t.scrollWidth;
-      setShift(Math.max(0, Math.round(end - v.clientWidth)));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (viewRef.current) ro.observe(viewRef.current);
-    trackRef.current?.querySelectorAll("li").forEach((li) => ro.observe(li));
-    window.addEventListener("load", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("load", measure);
-    };
+    onRowScroll();
+    const el = rowRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(onRowScroll);
+    ro.observe(el);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Desktop: scrolling down through the pinned section moves the row sideways.
-  const { scrollYProgress } = useScroll({ target: pinRef, offset: ["start start", "end end"] });
-  const shiftMV = useMotionValue(0);
-  useEffect(() => shiftMV.set(shift), [shift, shiftMV]);
-  const x = useTransform([scrollYProgress, shiftMV], ([p, d]: number[]) => -Math.min(1, Math.max(0, p)) * d);
-  const bar = useTransform(scrollYProgress, [0, 1], [0, 1], { clamp: true });
-  const last = services.length - 1;
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const t = Math.min(1, Math.max(0, p));
-    setActive(Math.min(last, Math.round(t * last)));
-  });
-
-  // Phones and tablets: a swipeable row; the card at the left edge is active.
-  const swipeRef = useRef<HTMLUListElement>(null);
-  const onSwipe = () => {
-    const el = swipeRef.current;
+  // Arrows aim at the next or previous card start, so one click moves one card.
+  const go = (dir: 1 | -1) => {
+    const el = rowRef.current;
     if (!el) return;
-    const card = el.querySelector("li");
-    const w = (card?.clientWidth ?? 1) + 8;
-    setActive(Math.min(services.length - 1, Math.round(el.scrollLeft / w)));
+    const items = Array.from(el.querySelectorAll("li"));
+    const max = el.scrollWidth - el.clientWidth;
+    const stops = items.map((li) => Math.min(max, li.offsetLeft - items[0].offsetLeft));
+    const now = el.scrollLeft;
+    const left =
+      dir > 0
+        ? stops.find((x) => x > now + 4) ?? max
+        : [...stops].reverse().find((x) => x < now - 4) ?? 0;
+    el.scrollTo({ left, behavior: "smooth" });
   };
+
+  const counter = (
+    <span className="label tabular-nums text-char">
+      {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
+    </span>
+  );
+
+  const navBtn = "flex h-9 w-9 items-center justify-center border border-char/25 text-char transition-colors hover:bg-char hover:text-white disabled:pointer-events-none disabled:opacity-30";
 
   return (
     <section id="services" aria-label="Services" className="relative scroll-mt-4 bg-char">
       {/* Paper sheet whose top edge steps down, as in the reference */}
       <div className="relative bg-paper [clip-path:polygon(0_0,34%_0,37%_44px,100%_44px,100%_100%,0_100%)] lg:[clip-path:polygon(0_0,34%_0,37%_56px,100%_56px,100%_100%,0_100%)]">
-        {/* ── Desktop: pinned, scroll moves the row left to right ── */}
-        <div
-          ref={pinRef}
-          className="relative hidden h-[300vh] lg:block"
-          style={shift ? { height: `calc(100vh + ${Math.round(shift * SCROLL_PER_PX)}px)` } : undefined}
-        >
-          <div className="sticky top-0 flex h-screen overflow-hidden">
-            <div className="relative flex w-[37.5%] shrink-0 flex-col justify-between border-r border-char/15 px-8 pb-10 pt-32">
-              <Intro id="services-title" />
-              <div className="flex items-center gap-4">
-                <span className="label tabular-nums text-char">
-                  {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
-                </span>
-                <span className="relative h-px flex-1 bg-char/15">
-                  <motion.span className="absolute inset-0 origin-left bg-rb" style={{ scaleX: bar }} />
-                </span>
-                <span className="label text-char/50">Scroll</span>
+        <div className="lg:flex">
+          <div className="flex flex-col justify-between px-5 pb-10 pt-20 md:px-8 lg:w-[37.5%] lg:shrink-0 lg:border-r lg:border-char/15 lg:pb-12 lg:pt-32">
+            <Intro id="services-title" />
+            {/* Desktop controls */}
+            <div className="mt-16 hidden items-center gap-4 lg:flex">
+              {counter}
+              <span className="relative h-px flex-1 bg-char/15">
+                <motion.span className="absolute inset-0 origin-left bg-rb" style={{ scaleX: bar }} />
+              </span>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => go(-1)} disabled={edge.start} aria-label="Previous service" className={navBtn}>
+                  <Arrow dir="left" />
+                </button>
+                <button type="button" onClick={() => go(1)} disabled={edge.end} aria-label="Next service" className={navBtn}>
+                  <Arrow />
+                </button>
               </div>
             </div>
-            <div ref={viewRef} className="relative min-w-0 flex-1 overflow-hidden">
-              <span aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px bg-char/15" />
-              <motion.ul ref={trackRef} style={{ x }} className="flex h-full items-center gap-2 px-6 pt-16">
-                {services.map((s, i) => (
-                  <Card
-                    key={s.id}
-                    s={s}
-                    i={i}
-                    on={active === i}
-                    onPick={() => setActive(i)}
-                    hover={false}
-                    className="w-[min(28vw,58vh)]"
-                  />
-                ))}
-              </motion.ul>
-            </div>
+          </div>
+
+          <div className="relative min-w-0 lg:flex-1 lg:pb-12 lg:pt-32">
+            <motion.ul
+              ref={rowRef}
+              onScroll={onRowScroll}
+              className="no-scrollbar flex touch-pan-x touch-pan-y snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-4 md:scroll-px-6 md:px-6"
+              initial={{ opacity: 0, x: 60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease: EASE }}
+              aria-label="Services"
+            >
+              {services.map((s, i) => (
+                <Card
+                  key={s.id}
+                  s={s}
+                  i={i}
+                  on={active === i}
+                  onPick={() => setActive(i)}
+                  hover={false}
+                  className="w-[78vw] snap-start sm:w-[46vw] lg:w-[min(28vw,58vh)]"
+                />
+              ))}
+            </motion.ul>
           </div>
         </div>
 
-        {/* ── Phones and tablets: swipe sideways ── */}
-        <div className="lg:hidden">
-          <Intro id="services-title-sm" className="px-5 pb-10 pt-20 md:px-8" />
-          <motion.ul
-            ref={swipeRef}
-            onScroll={onSwipe}
-            className="no-scrollbar flex touch-pan-x touch-pan-y snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-4 md:scroll-px-6 md:px-6"
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: EASE }}
-            aria-label="Services"
-          >
-            {services.map((s, i) => (
-              <Card
-                key={s.id}
-                s={s}
-                i={i}
-                on={active === i}
-                onPick={() => setActive(i)}
-                className="w-[78vw] snap-start sm:w-[46vw]"
-              />
-            ))}
-          </motion.ul>
-          <div className="flex items-center gap-4 px-5 pb-10 pt-2 md:px-8">
-            <span className="label tabular-nums text-char">
-              {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
-            </span>
-            <span className="label text-char/50">Swipe →</span>
-          </div>
+        {/* Phones and tablets: counter under the row */}
+        <div className="flex items-center gap-4 px-5 pb-10 pt-2 md:px-8 lg:hidden">
+          {counter}
+          <span className="label text-char/50">Swipe →</span>
         </div>
       </div>
     </section>
