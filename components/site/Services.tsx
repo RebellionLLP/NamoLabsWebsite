@@ -1,74 +1,10 @@
 "use client";
 
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/site-content";
 import { EASE, Lines, Reveal } from "./ui";
-
-type IconKind = (typeof services)[number]["icon"];
-
-// Line icons drawn stroke by stroke when the card scrolls into view.
-function Icon({ kind }: { kind: IconKind }) {
-  const draw = {
-    initial: { pathLength: 0, opacity: 0 },
-    whileInView: { pathLength: 1, opacity: 1 },
-    viewport: { once: true },
-  };
-  const t = (i: number) => ({ duration: 1.4, ease: EASE, delay: 0.2 + i * 0.12 });
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.6 } as const;
-
-  if (kind === "orbit")
-    return (
-      <svg viewBox="0 0 120 120" className="h-24 w-24 md:h-28 md:w-28" aria-hidden {...common}>
-        {[[38, 38], [82, 38], [38, 82], [82, 82]].map(([x, y], i) => (
-          <motion.circle key={i} cx={x} cy={y} r={18} {...draw} transition={t(i)} />
-        ))}
-        <motion.circle cx={60} cy={60} r={33} {...draw} transition={t(4)} />
-        <motion.path d="M34 34 L86 86 M86 34 L34 86" {...draw} transition={t(5)} />
-      </svg>
-    );
-  if (kind === "stack")
-    return (
-      <svg viewBox="0 0 120 120" className="h-24 w-24 md:h-28 md:w-28" aria-hidden {...common}>
-        {[0, 1, 2, 3].map((i) => {
-          const o = i * 8;
-          return (
-            <motion.path
-              key={i}
-              d={`M${22 + o} ${18 + o / 2} h10 v${84 - o} h-10 Z M${98 - o} ${18 + o / 2} h-10 v${84 - o} h10 Z`}
-              {...draw}
-              transition={t(i)}
-            />
-          );
-        })}
-        <motion.rect x={50} y={48} width={20} height={24} {...draw} transition={t(4)} />
-        <motion.path d="M54 60 h12" {...draw} transition={t(5)} />
-      </svg>
-    );
-  if (kind === "blocks")
-    return (
-      <svg viewBox="0 0 120 120" className="h-24 w-24 md:h-28 md:w-28" aria-hidden {...common}>
-        <motion.path d="M14 100 H106" {...draw} transition={t(0)} />
-        <motion.path d="M48 100 V26 H72 V100 M60 26 V100" {...draw} transition={t(1)} />
-        <motion.path d="M30 100 V54 H48 M36 54 V100 M42 54 V100" {...draw} transition={t(2)} />
-        <motion.path d="M90 100 V54 H72 M84 54 V100 M78 54 V100" {...draw} transition={t(3)} />
-        <motion.path d="M20 100 V70 H30 M100 100 V70 H90" {...draw} transition={t(4)} />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 120 120" className="h-24 w-24 md:h-28 md:w-28" aria-hidden {...common}>
-      <motion.path d="M60 18 V102 M18 60 H102" {...draw} transition={t(0)} />
-      <motion.path
-        d="M26 56v8 M34 56v8 M42 56v8 M50 56v8 M70 56v8 M78 56v8 M86 56v8 M94 56v8 M56 26h8 M56 36h8 M56 46h8 M56 74h8 M56 84h8 M56 94h8"
-        {...draw}
-        transition={t(1)}
-      />
-      {[[36, 34], [86, 40], [40, 82], [90, 88]].map(([x, y], i) => (
-        <motion.circle key={i} cx={x} cy={y} r={5} {...draw} transition={t(2 + i)} />
-      ))}
-    </svg>
-  );
-}
 
 type Service = (typeof services)[number];
 
@@ -80,15 +16,25 @@ function Card({ s, i, on, onPick, className = "" }: { s: Service; i: number; on:
         type="button"
         onClick={onPick}
         aria-pressed={on}
-        className={`cut group relative flex aspect-[0.86] flex-col p-5 text-left transition-colors duration-500 md:p-6 ${tone}`}
+        className="cut group relative flex aspect-[0.86] flex-col overflow-hidden bg-concrete p-5 text-left md:p-6"
       >
-        <span aria-hidden className="blueprint absolute inset-x-5 bottom-5 top-[22%] opacity-70" />
-        <span className="flex items-start justify-between gap-4">
+        <Image
+          src={s.image}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 78vw"
+          className="object-cover transition-transform duration-[1200ms] ease-expo group-hover:scale-105"
+          style={{ objectPosition: s.focus }}
+        />
+        {/* Orange wash on the active card, fading the photo toward the brand colour */}
+        <span
+          aria-hidden
+          className={`absolute inset-0 bg-rb mix-blend-multiply transition-opacity duration-500 ${on ? "opacity-15" : "opacity-0"}`}
+        />
+        <span aria-hidden className="absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-white/70 to-transparent" />
+        <span className="relative flex items-start justify-between gap-4 text-char">
           <span className="display max-w-[12ch] text-[15px] leading-[1.05] md:text-[17px]">{s.title}</span>
-          <span className="label text-white/40">{String(i + 1).padStart(3, "0")}</span>
-        </span>
-        <span className="relative m-auto transition-transform duration-700 ease-expo group-hover:scale-110">
-          <Icon kind={s.icon} />
+          <span className="label text-char/50">{String(i + 1).padStart(3, "0")}</span>
         </span>
       </button>
       <p className={`cut px-5 py-4 text-[10.5px] leading-[1.6] transition-colors duration-500 [--c:12px] md:px-6 ${tone}`}>{s.body}</p>

@@ -32,25 +32,29 @@ export const services = [
     id: "product",
     title: "Product Engineering",
     body: "Web, mobile and platform products, from first prototype to production and beyond.",
-    icon: "orbit",
+    image: "/services/product.webp",
+    focus: "82% 60%",
   },
   {
     id: "payments",
     title: "Fintech & Payments",
     body: "Payment flows, wallets and financial systems that work online and offline.",
-    icon: "stack",
+    image: "/services/payments.webp",
+    focus: "74% 60%",
   },
   {
     id: "blockchain",
     title: "Blockchain & Climate Tech",
     body: "Ledgers, provenance and traceability for supply chains, land and climate data.",
-    icon: "blocks",
+    image: "/services/blockchain.webp",
+    focus: "50% 60%",
   },
   {
     id: "research",
     title: "Research & Development",
     body: "Applied research, technical discovery and proof-of-concept work ahead of a build.",
-    icon: "target",
+    image: "/services/research.webp",
+    focus: "74% 55%",
   },
 ] as const;
 
