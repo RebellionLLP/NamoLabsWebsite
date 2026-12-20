@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/site-content";
@@ -8,10 +8,27 @@ import { EASE, Lines, Reveal } from "./ui";
 
 type Service = (typeof services)[number];
 
-function Card({ s, i, on, onPick, className = "" }: { s: Service; i: number; on: boolean; onPick: () => void; className?: string }) {
+// Page scroll (px) spent per pixel of sideways card travel on desktop.
+const SCROLL_PER_PX = 1.5;
+
+function Card({
+  s,
+  i,
+  on,
+  onPick,
+  hover = true,
+  className = "",
+}: {
+  s: Service;
+  i: number;
+  on: boolean;
+  onPick: () => void;
+  hover?: boolean;
+  className?: string;
+}) {
   const tone = on ? "bg-rb text-white" : "bg-char text-white";
   return (
-    <li className={`relative flex shrink-0 flex-col gap-1.5 ${className}`} onMouseEnter={onPick} onFocus={onPick}>
+    <li className={`relative flex shrink-0 flex-col gap-1.5 ${className}`} onMouseEnter={hover ? onPick : undefined} onFocus={onPick}>
       <button
         type="button"
         onClick={onPick}
@@ -67,25 +84,39 @@ export default function Services() {
   const [shift, setShift] = useState(0);
 
   // How far the row has to travel so the last card ends at the right edge.
+  // The pinned section is exactly that much taller than the screen, so each
+  // pixel scrolled moves the row one pixel and the page lets go the moment
+  // the last card arrives.
   useEffect(() => {
     const measure = () => {
       const v = viewRef.current, t = trackRef.current;
-      if (v && t) setShift(Math.max(0, t.scrollWidth - v.clientWidth));
+      if (!v || !t) return;
+      const last = t.lastElementChild as HTMLElement | null;
+      const pad = parseFloat(getComputedStyle(t).paddingRight) || 0;
+      const end = last ? last.offsetLeft + last.offsetWidth + pad : t.scrollWidth;
+      setShift(Math.max(0, Math.round(end - v.clientWidth)));
     };
     measure();
     const ro = new ResizeObserver(measure);
     if (viewRef.current) ro.observe(viewRef.current);
-    if (trackRef.current) ro.observe(trackRef.current);
-    return () => ro.disconnect();
+    trackRef.current?.querySelectorAll("li").forEach((li) => ro.observe(li));
+    window.addEventListener("load", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("load", measure);
+    };
   }, []);
 
   // Desktop: scrolling down through the pinned section moves the row sideways.
   const { scrollYProgress } = useScroll({ target: pinRef, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0.04, 0.96], [0, -shift], { clamp: true });
-  const bar = useTransform(scrollYProgress, [0.04, 0.96], [0, 1], { clamp: true });
+  const shiftMV = useMotionValue(0);
+  useEffect(() => shiftMV.set(shift), [shift, shiftMV]);
+  const x = useTransform([scrollYProgress, shiftMV], ([p, d]: number[]) => -Math.min(1, Math.max(0, p)) * d);
+  const bar = useTransform(scrollYProgress, [0, 1], [0, 1], { clamp: true });
+  const last = services.length - 1;
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const t = Math.min(1, Math.max(0, (p - 0.04) / 0.92));
-    setActive(Math.min(services.length - 1, Math.round(t * (services.length - 1))));
+    const t = Math.min(1, Math.max(0, p));
+    setActive(Math.min(last, Math.round(t * last)));
   });
 
   // Phones and tablets: a swipeable row; the card at the left edge is active.
@@ -103,7 +134,11 @@ export default function Services() {
       {/* Paper sheet whose top edge steps down, as in the reference */}
       <div className="relative bg-paper [clip-path:polygon(0_0,34%_0,37%_44px,100%_44px,100%_100%,0_100%)] lg:[clip-path:polygon(0_0,34%_0,37%_56px,100%_56px,100%_100%,0_100%)]">
         {/* ── Desktop: pinned, scroll moves the row left to right ── */}
-        <div ref={pinRef} className="relative hidden h-[300vh] lg:block">
+        <div
+          ref={pinRef}
+          className="relative hidden h-[300vh] lg:block"
+          style={shift ? { height: `calc(100vh + ${Math.round(shift * SCROLL_PER_PX)}px)` } : undefined}
+        >
           <div className="sticky top-0 flex h-screen overflow-hidden">
             <div className="relative flex w-[37.5%] shrink-0 flex-col justify-between border-r border-char/15 px-8 pb-10 pt-32">
               <Intro id="services-title" />
@@ -127,6 +162,7 @@ export default function Services() {
                     i={i}
                     on={active === i}
                     onPick={() => setActive(i)}
+                    hover={false}
                     className="w-[min(28vw,58vh)]"
                   />
                 ))}
@@ -141,7 +177,7 @@ export default function Services() {
           <motion.ul
             ref={swipeRef}
             onScroll={onSwipe}
-            className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-4 px-4 pb-4 md:scroll-px-6 md:px-6"
+            className="no-scrollbar flex touch-pan-x touch-pan-y snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-4 md:scroll-px-6 md:px-6"
             initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
