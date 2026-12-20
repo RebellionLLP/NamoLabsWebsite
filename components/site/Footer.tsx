@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, TAGLINE, footerLinks, socials } from "@/lib/site-content";
+import TouchLogo from "./TouchLogo";
 import { Btn, EASE, Lines, openContact } from "./ui";
 
 export default function Footer() {
@@ -41,15 +42,15 @@ export default function Footer() {
                 </dd>
               </div>
             </dl>
-            <motion.span
-              className="logo-name mt-16 w-[min(100%,460px)] text-char lg:mt-auto"
-              role="img"
-              aria-label="Rebellion"
+            <motion.div
+              className="mt-16 w-[min(100%,460px)] text-char lg:mt-auto"
               initial={{ y: 80, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: EASE }}
-            />
+            >
+              <TouchLogo tone="paper" />
+            </motion.div>
           </div>
 
           {/* Right: navigation */}

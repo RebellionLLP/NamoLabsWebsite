@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { FOUNDED, LOCATION } from "@/lib/site-content";
+import TouchLogo from "./TouchLogo";
 import { EASE, Lines, Plate } from "./ui";
 
 // Orange panel outline from the reference: a diagonal rising from the
@@ -87,7 +88,7 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: EASE, delay: 0.8 }}
         >
-          <span className="logo-name w-[clamp(220px,22vw,390px)]" role="img" aria-label="Rebellion" />
+          <TouchLogo className="w-[clamp(220px,22vw,390px)]" tone="char" />
         </motion.div>
 
         {/* Headline */}
@@ -120,7 +121,7 @@ export default function Hero() {
           <motion.div className="absolute inset-0" initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 2, ease: EASE }}>
             <Plate kind="monolith" seed={11} w={1100} h={900} className="grain h-full w-full" alt="Concrete monoliths against an overcast sky" />
           </motion.div>
-          <span className="logo-name absolute left-4 top-[25px] w-[132px] text-rb sm:left-5 sm:w-[176px]" role="img" aria-label="Rebellion" />
+          <TouchLogo className="!absolute left-4 top-[25px] w-[132px] text-rb sm:left-5 sm:w-[176px]" tone="char" />
           <div className="label absolute bottom-0 right-0 flex w-[64%] justify-between bg-rb px-5 py-4 text-char [clip-path:polygon(28px_0,100%_0,100%_100%,0_100%,0_28px)]">
             <span>{LOCATION}</span>
             <span>Est.{FOUNDED}</span>
