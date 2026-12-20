@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
 
@@ -17,11 +17,10 @@ type Ripple = { x: number; y: number; t0: number };
 
 /**
  * The Rebellion name, made to answer a light touch.
- * Hovering lights a trail of squares under the pointer; pressing (mouse, tap,
- * Enter or Space) dents the name slightly, sends a ring of squares outward from
- * the touch point, and springs back on release. The name's own shape is never
- * changed: only its scale and a small offset toward the pointer.
- * With reduced motion, the squares and the movement are off; focus still shows.
+ * Hovering or dragging lights a trail of squares under the pointer; pressing
+ * (mouse, tap, Enter or Space) sends a ring of squares outward from the touch
+ * point. The name itself never moves, scales or gets dragged: only the squares
+ * behind it react. With reduced motion the squares are off; focus still shows.
  */
 export default function TouchLogo({
   className = "",
@@ -37,12 +36,6 @@ export default function TouchLogo({
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLAnchorElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  // Press and release, with a soft spring so the release feels smooth.
-  const spring = { stiffness: 420, damping: 22, mass: 0.6 };
-  const scale = useSpring(1, spring);
-  const dx = useSpring(0, spring);
-  const dy = useSpring(0, spring);
 
   // Pixel field state lives in refs so pointer moves never re-render React.
   const field = useRef({
@@ -169,39 +162,26 @@ export default function TouchLogo({
   const local = (e: { clientX: number; clientY: number }) => {
     const rect = wrapRef.current!.getBoundingClientRect();
     const f = field.current;
-    return { x: e.clientX - rect.left + f.pad, y: e.clientY - rect.top + f.pad, rect };
-  };
-
-  const lean = (x: number, y: number, rect: DOMRect, amount: number) => {
-    const f = field.current;
-    dx.set(((x - f.pad) / rect.width - 0.5) * amount);
-    dy.set(((y - f.pad) / rect.height - 0.5) * amount * 0.6);
+    return { x: e.clientX - rect.left + f.pad, y: e.clientY - rect.top + f.pad };
   };
 
   const press = (x: number, y: number) => {
     if (reduce) return;
     field.current.ripples.push({ x, y, t0: performance.now() });
-    scale.set(0.965);
     kick();
   };
-
-  const release = () => scale.set(1);
 
   const onMove = (e: React.PointerEvent) => {
     if (reduce) return;
     // On touch screens only follow the finger while it is down.
     if (e.pointerType === "touch" && e.buttons === 0) return;
-    const { x, y, rect } = local(e);
+    const { x, y } = local(e);
     field.current.pointer = { x, y };
-    lean(x, y, rect, 6);
     kick();
   };
 
   const onLeave = () => {
     field.current.pointer = null;
-    dx.set(0);
-    dy.set(0);
-    release();
   };
 
   const center = () => {
@@ -214,15 +194,13 @@ export default function TouchLogo({
       ref={wrapRef}
       href={href}
       aria-label={label}
-      className={`group relative block touch-manipulation select-none focus-visible:!outline-none [-webkit-tap-highlight-color:transparent] ${className}`}
+      className={`group relative block touch-manipulation select-none [-webkit-touch-callout:none] focus-visible:!outline-none [-webkit-tap-highlight-color:transparent] ${className}`}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       onPointerDown={(e) => {
-        const { x, y, rect } = local(e);
-        lean(x, y, rect, 6);
+        const { x, y } = local(e);
         press(x, y);
       }}
-      onPointerUp={release}
       onPointerCancel={onLeave}
       onKeyDown={(e) => {
         if ((e.key === " " || e.key === "Enter") && !e.repeat) {
@@ -231,7 +209,6 @@ export default function TouchLogo({
           if (e.key === " ") e.preventDefault();
         }
       }}
-      onKeyUp={release}
       onFocus={(e) => {
         // A gentle ring when focus arrives from the keyboard.
         if (!e.currentTarget.matches(":focus-visible")) return;
@@ -241,14 +218,11 @@ export default function TouchLogo({
           kick();
         }
       }}
-      onBlur={release}
+      draggable={false}
+      onDragStart={(e) => e.preventDefault()}
     >
       <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute" />
-      <motion.span
-        aria-hidden
-        className="logo-name relative w-full"
-        style={reduce ? undefined : { scale, x: dx, y: dy }}
-      />
+      <span aria-hidden className="logo-name relative w-full" />
       {/* Keyboard focus: a thin vermilion frame that keeps clear of the letters */}
       <span
         aria-hidden
