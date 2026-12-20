@@ -72,15 +72,15 @@ export default function TouchLogo({
       const decay = Math.pow(0.9, dt / 16);
       for (let i = 0; i < heat.length; i++) heat[i] *= decay;
 
-      // Trail under the pointer: a soft blob a few cells wide.
+      // Trail under the pointer: two to three squares across.
       if (f.pointer) {
         const pc = f.pointer.x / cell, pr = f.pointer.y / cell;
-        const R = 2.2;
+        const R = 1.2; // a line two to three squares wide
         for (let r = Math.floor(pr - R); r <= Math.ceil(pr + R); r++)
           for (let c = Math.floor(pc - R); c <= Math.ceil(pc + R); c++) {
             if (r < 0 || c < 0 || r >= rows || c >= cols) continue;
             const d = Math.hypot(c + 0.5 - pc, r + 0.5 - pr);
-            const v = Math.max(0, 1 - d / R) * 0.7;
+            const v = d < R ? 0.7 * (1 - 0.45 * (d / R)) : 0;
             const k = r * cols + c;
             if (v > heat[k]) heat[k] = v;
           }
