@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 // Fonts ship with the site (Fontsource, OFL) instead of being fetched from
-// Google at build time, which failed on Vercel's build servers.
+// Google at build time, which can fail on remote build servers.
 // Be Vietnam Pro is the body face (internal admin letters); Inter Tight is
 // --font-sans; Tomorrow and IBM Plex Mono are the marketing site faces.
 import "@fontsource/be-vietnam-pro/latin-300.css";
