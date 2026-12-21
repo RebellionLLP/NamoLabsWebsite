@@ -3,62 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-
-const STAR_DOTS = [
-  'radial-gradient(1px 1px at 8% 30%, rgba(255,255,255,0.55) 0%, transparent 100%)',
-  'radial-gradient(1px 1px at 22% 70%, rgba(255,255,255,0.35) 0%, transparent 100%)',
-  'radial-gradient(1.5px 1.5px at 40% 20%, rgba(255,255,255,0.5) 0%, transparent 100%)',
-  'radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,0.3) 0%, transparent 100%)',
-  'radial-gradient(1px 1px at 67% 40%, rgba(255,255,255,0.45) 0%, transparent 100%)',
-  'radial-gradient(1.5px 1.5px at 78% 60%, rgba(255,255,255,0.4) 0%, transparent 100%)',
-  'radial-gradient(1px 1px at 88% 25%, rgba(255,255,255,0.5) 0%, transparent 100%)',
-  'radial-gradient(1px 1px at 94% 75%, rgba(255,255,255,0.3) 0%, transparent 100%)',
-].join(', ');
-
-function HorizonCurve({ id }: { id: string }) {
-  return (
-    <div className="relative w-full" style={{ height: '32px', background: 'transparent' }}>
-      <svg viewBox="0 0 800 32" preserveAspectRatio="none" className="absolute bottom-0 left-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id={id} cx="50%" cy="100%" r="70%">
-            <stop offset="0%" stopColor="#3b6ead" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <path d="M0,32 Q400,-8 800,32 L800,32 L0,32 Z" fill="#0e1117" />
-        <path d="M0,32 Q400,-8 800,32" fill="none" stroke="#3b82f6" strokeWidth="0.8" strokeOpacity="0.35" />
-        <ellipse cx="400" cy="32" rx="300" ry="18" fill={`url(#${id})`} />
-      </svg>
-    </div>
-  );
-}
-
-function ContactGrid() {
-  return (
-    <div className="flex items-start gap-12 relative z-10">
-      <div className="flex flex-col gap-1.5">
-        <span className="text-[8.5px] text-white/40 font-mono tracking-[0.2em] uppercase mb-1">Contact</span>
-        <span className="text-[10.5px] font-medium text-white/90 tracking-wide">+91 63811 41795</span>
-        <span className="text-[10.5px] font-medium text-white/90 tracking-wide">namojperiakumar@gmail.com</span>
-      </div>
-      <div className="w-px h-12 bg-white/10" />
-      <div className="flex flex-col gap-1.5">
-        <span className="text-[8.5px] text-white/40 font-mono tracking-[0.2em] uppercase mb-1">Location</span>
-        <span className="text-[10.5px] font-medium text-white/90 tracking-wide">Chennai, India</span>
-        <span className="text-[10.5px] font-medium text-white/90 tracking-wide">rebellionllp.com</span>
-      </div>
-    </div>
-  );
-}
-
-function GradientBars({ className }: { className?: string }) {
-  return (
-    <div className={`absolute ${className || ''}`} style={{
-      background: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 100%)',
-      pointerEvents: 'none',
-    }} />
-  );
-}
+import { PRINT_EXACT, PageHeader, PageFooter, Signatory } from '../_components/letterhead';
 
 function CompletionCertificateContent() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -90,6 +35,8 @@ function CompletionCertificateContent() {
   const [roleName, setRoleName] = useState(initialRole);
   const [startDate, setStartDate] = useState(initialStart);
   const [endDate, setEndDate] = useState(initialEnd);
+  const [issueDate, setIssueDate] = useState(todayStr);
+  const [mode, setMode] = useState<'certificate' | 'letter'>(searchParams.get('type') === 'letter' ? 'letter' : 'certificate');
 
   const formatDate = (dateStr: string, fallback: string) => {
     if (!dateStr) return fallback;
@@ -111,91 +58,104 @@ function CompletionCertificateContent() {
   };
 
   const CompletionLetterPage = () => (
-    <div className="relative w-[210mm] h-[297mm] bg-white shadow-xl overflow-hidden flex flex-col box-border shrink-0 print:shadow-none print:break-after-page">
-      <GradientBars className="top-0 left-0 w-full h-64 opacity-50" />
-      <div className="px-16 pt-16 relative z-10 flex justify-between items-start">
-        <div className="flex items-start">
-          <span className="text-3xl font-black tracking-tighter text-black">Rebellion</span>
-          <span className="text-xs font-bold text-black ml-1 mt-0.5">™</span>
-        </div>
-        <div className="flex flex-col items-end text-right mt-1">
-          <p className="text-[10px] font-mono tracking-[0.2em] font-extrabold uppercase">ENGINEERING TOMORROW&apos;S</p>
-          <p className="text-[10px] font-mono tracking-[0.2em] font-extrabold uppercase mt-1 text-neutral-500">INFRASTRUCTURE.</p>
-        </div>
-      </div>
+    <div style={PRINT_EXACT} className="relative w-[210mm] h-[297mm] bg-white shadow-xl overflow-hidden flex flex-col box-border shrink-0 print:shadow-none">
+      <PageHeader />
 
-      <div className="flex-1 px-16 pt-16 relative z-10 flex flex-col text-[13px] leading-relaxed overflow-hidden">
-        <h1 className="text-3xl font-extrabold text-center mb-14 tracking-tight">INTERNSHIP COMPLETION LETTER</h1>
+      <div className="flex-1 px-16 pt-12 relative z-10 flex flex-col text-[13.5px] leading-[1.75] overflow-hidden">
+        <div className="mb-10">
+          <div className="font-mono text-[9px] tracking-[0.25em] uppercase text-[#FC0A01] font-semibold mb-3">Rebellion LLP &middot; Confidential</div>
+          <h1 className="font-display text-[30px] font-bold tracking-[0.04em] leading-none text-[#0B0B0B]">INTERNSHIP COMPLETION LETTER</h1>
+        </div>
 
-        <div className="font-bold mb-10">
+        <div className="font-bold mb-8">
           <span>Dear {candidateName},</span>
         </div>
 
-        <p className="mb-6">
+        <p className="mb-6 max-w-[35rem]">
           We are pleased to formally acknowledge the successful completion of your internship with <span className="font-bold">Rebellion</span> in the position of <span className="font-bold">{roleName}</span>.
         </p>
 
-        <p className="mb-6">
+        <p className="mb-6 max-w-[35rem]">
           You successfully completed your internship from <span className="font-bold">{formatDate(startDate, '[START DATE]')}</span> to <span className="font-bold">{formatDate(endDate, '[END DATE]')}</span>, contributing to our team and participating in assigned projects and responsibilities throughout your tenure.
         </p>
 
-        <p className="mb-6">
+        <p className="mb-6 max-w-[35rem]">
           During your internship, you demonstrated commitment, professionalism, and a willingness to learn while working in a collaborative and fast-paced environment. We appreciate the time, effort, and contributions you made towards our projects and initiatives during your association with Rebellion.
         </p>
 
-        <p className="mb-6">
+        <p className="mb-6 max-w-[35rem]">
           We hereby confirm that you have successfully fulfilled the requirements of your internship and have completed your tenure with Rebellion.
         </p>
 
-        <p className="mb-6">
+        <p className="mb-6 max-w-[35rem]">
           We sincerely appreciate your contributions and wish you continued success in your academic, professional, and future endeavours.
         </p>
 
-        <p className="font-bold mb-10">
+        <p className="font-bold mb-6">
           With best wishes,
         </p>
 
-        <div className="mt-auto flex justify-between w-full pb-4 px-12">
-          <div className="flex flex-col items-center text-center min-w-[160px]">
-            <div className="h-24 flex items-end justify-center mb-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/aanish-signature-centered.png" alt="HR Signature" className="h-20 w-auto object-contain" />
-            </div>
-            <div className="text-[14px] font-bold text-black leading-tight">Aanish Nithin</div>
-            <div className="text-[12px] text-neutral-700 mt-0.5">Human Resources</div>
-          </div>
-          <div className="flex flex-col items-center text-center min-w-[160px]">
-            <div className="h-24 flex items-end justify-center mb-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/namoj-signature-v2.png" alt="CEO Signature" className="h-24 w-auto object-contain" />
-            </div>
-            <div className="text-[14px] font-bold text-black leading-tight">Namoj Periakumar</div>
-            <div className="text-[12px] text-neutral-700 mt-0.5">Founder &amp; CEO</div>
-            <div className="text-[12px] text-neutral-700 mt-0.5">Rebellion</div>
-          </div>
+        <div className="mt-auto flex justify-between w-full pb-8 pt-6 px-4">
+          <Signatory src="/aanish-signature-centered.png" alt="HR signature" name="Aanish Nithin" title="Human Resources" imgClass="h-16" />
+          <Signatory src="/namoj-signature-v2.png" alt="CEO signature" name="Namoj Periakumar" title="Founder &amp; CEO" org="Rebellion" imgClass="h-[88px]" />
         </div>
       </div>
 
-      <div className="relative w-full shrink-0 overflow-hidden">
-        <HorizonCurve id="horizonGlow1" />
-        <div className="bg-[#0e1117] w-full px-16 py-6 flex justify-between items-center relative -mt-px">
-          <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: STAR_DOTS }} />
-          <div className="text-left relative z-10">
-            <div className="w-36 border-b border-white/30 mb-2.5 h-8" />
-            <div className="font-bold text-[11px] uppercase tracking-widest text-white">Namoj Periakumar</div>
-            <div className="text-[9px] font-mono tracking-[0.15em] text-white/50 uppercase mt-1">Founder &amp; CEO</div>
-          </div>
-          <div className="w-px h-10 bg-white/10 self-center" />
-          <ContactGrid />
-        </div>
-      </div>
+      <PageFooter page={1} total={1} />
     </div>
   );
+
+  const nameSize = candidateName.length > 38 ? 26 : candidateName.length > 28 ? 32 : candidateName.length > 20 ? 38 : 46;
+
+  // A4 landscape (297 x 210 mm). Dark panel carries the brand; the right side is the document.
+  const CertificatePage = () => (
+    <div style={PRINT_EXACT} className="relative w-[297mm] h-[210mm] bg-white shadow-xl overflow-hidden flex box-border shrink-0 print:shadow-none">
+      <aside className="relative w-[84mm] h-full bg-[#0B0B0B] shrink-0 overflow-hidden">
+        <div className="absolute left-[11mm] top-[12mm] z-10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/rebellion-wordmark.png" alt="Rebellion" className="h-[7mm] w-auto" />
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/rebellion-mark.png" alt="" className="absolute max-w-none w-[132mm] left-[-34mm] bottom-[34mm]" />
+        <div className="absolute left-[11mm] bottom-[12mm] z-10 font-mono text-[9px] tracking-[0.2em] uppercase text-white/60 leading-[1.8]">
+          <div>rebellionllp.com</div>
+          <div>Chennai, India</div>
+        </div>
+      </aside>
+      <section className="flex-1 min-w-0 h-full flex flex-col justify-between px-[18mm] pt-[16mm] pb-[14mm]">
+        <div>
+          <div className="flex items-center mb-6">
+            <div className="h-[3px] w-16 bg-[#FC0A01]" />
+            <div className="h-px flex-1 bg-neutral-300" />
+          </div>
+          <h1 className="font-display text-[27px] font-bold tracking-[0.1em] uppercase text-[#0B0B0B] leading-none">Certificate of Completion</h1>
+        </div>
+        <div>
+          <p className="text-[15px] text-neutral-600 mb-3">This certifies that</p>
+          <div className="font-display font-bold text-[#0B0B0B] leading-[1.08] pb-4 border-b border-neutral-300 break-words" style={{ fontSize: nameSize }}>{candidateName}</div>
+          <p className="mt-6 max-w-[150mm] text-[15px] leading-[1.7] text-neutral-800">
+            has successfully completed an internship at <span className="font-bold text-[#0B0B0B]">Rebellion</span> as <span className="font-bold text-[#0B0B0B]">{roleName}</span>, from <span className="font-bold text-[#0B0B0B] whitespace-nowrap">{formatDate(startDate, '[START DATE]')}</span> to <span className="font-bold text-[#0B0B0B] whitespace-nowrap">{formatDate(endDate, '[END DATE]')}</span>, and has met the requirements of the programme with commitment and professionalism.
+          </p>
+        </div>
+        <div className="flex items-end justify-between">
+          <div className="flex items-end gap-14">
+            <Signatory src="/aanish-signature-centered.png" alt="HR signature" name="Aanish Nithin" title="Human Resources" imgClass="h-14" lineWidth="w-44" />
+            <Signatory src="/namoj-signature-v2.png" alt="CEO signature" name="Namoj Periakumar" title="Founder &amp; CEO" imgClass="h-[76px]" lineWidth="w-44" />
+          </div>
+          <div className="text-right font-mono text-[9px] tracking-[0.2em] uppercase leading-[1.8] text-neutral-600 pb-1">
+            <div>Issued</div>
+            <div className="text-[#0B0B0B] font-semibold text-[11px] tracking-[0.12em]">{formatDate(issueDate, '[ISSUE DATE]')}</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+
+  const ActivePage = () => (mode === 'certificate' ? <CertificatePage /> : <CompletionLetterPage />);
 
   if (mounted && !isAuthenticated) {
     return (
       <div className="h-screen bg-[#06080A] flex flex-col items-center justify-center font-sans selection:bg-white selection:text-black">
-        <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         <form onSubmit={handleLogin} className="flex flex-col gap-6 w-80 relative z-10 p-8 border border-white/10 bg-[#0a0d14] rounded-md shadow-2xl">
           <div className="text-white text-center">
             <div className="text-2xl font-medium tracking-tight mb-1">Rebellion</div>
@@ -223,12 +183,12 @@ function CompletionCertificateContent() {
 
   return (
     <div className="h-screen overflow-hidden bg-[#f4f4f5] print:h-auto print:overflow-visible print:bg-white font-sans text-neutral-900 selection:bg-black selection:text-white">
+      <style>{`@page { size: ${mode === 'certificate' ? 'A4 landscape' : 'A4'}; margin: 0; } @media print { html, body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; } }`}</style>
       {/* EDITOR SHELL */}
       <div className="flex h-full print:hidden">
 
         {/* LEFT PANEL */}
         <div className="w-[340px] shrink-0 bg-[#06080A] flex flex-col p-8 gap-8 h-full overflow-y-auto border-r border-white/5 relative">
-          <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
           <div className="relative z-10 flex flex-col h-full gap-8">
             {/* Header */}
@@ -253,6 +213,20 @@ function CompletionCertificateContent() {
                   Completion
                 </div>
               </div>
+
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label="Document type">
+                {(['certificate', 'letter'] as const).map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setMode(m)}
+                    aria-pressed={mode === m}
+                    className={`py-2 text-[11px] font-mono uppercase tracking-wider border transition-colors ${mode === m ? 'border-red-500 text-white bg-red-500/10' : 'border-white/10 text-white/60 hover:text-white hover:border-white/30'}`}
+                  >
+                    {m === 'certificate' ? 'Certificate' : 'Letter'}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <button onClick={() => window.print()} className="relative group w-full py-3.5 bg-[#0a0d14] border border-white/10 text-white/80 hover:text-white text-[11px] font-mono tracking-[0.2em] hover:bg-white/5 hover:border-white/20 transition-all duration-300 uppercase flex items-center justify-center gap-3 overflow-hidden rounded-sm">
@@ -273,6 +247,7 @@ function CompletionCertificateContent() {
                 { label: 'Role Name', value: roleName, set: setRoleName, placeholder: 'e.g. Full Stack Developer' },
                 { label: 'Start Date', value: startDate, set: setStartDate, placeholder: 'Select Date', type: 'date' },
                 { label: 'End Date', value: endDate, set: setEndDate, placeholder: 'Select Date', type: 'date' },
+                ...(mode === 'certificate' ? [{ label: 'Issue Date', value: issueDate, set: setIssueDate, placeholder: 'Select Date', type: 'date' }] : []),
               ].map(({ label, value, set, placeholder, type }) => (
                 <div key={label} className="space-y-2.5 group">
                   <label className="text-[10px] font-mono text-white/40 uppercase tracking-[0.1em] block group-focus-within:text-red-400/90 transition-colors duration-300">{label}</label>
@@ -296,14 +271,14 @@ function CompletionCertificateContent() {
         </div>
 
         {/* RIGHT PANEL */}
-        <div className="flex-1 overflow-y-auto py-10 px-8 flex flex-col items-center gap-8 bg-[#f4f4f5]">
-          <CompletionLetterPage />
+        <div className="flex-1 overflow-auto py-10 px-8 flex flex-col items-center gap-8 bg-[#f4f4f5]">
+          <ActivePage />
         </div>
       </div>
 
       {/* PRINT OUTPUT */}
       <div className="hidden print:block">
-        <CompletionLetterPage />
+        <ActivePage />
       </div>
     </div>
   );

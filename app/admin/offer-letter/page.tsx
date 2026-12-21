@@ -3,69 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-
-const PRINT_EXACT: React.CSSProperties = {
-  WebkitPrintColorAdjust: 'exact',
-  printColorAdjust: 'exact',
-};
-
-// Brand mark (red two-slab "R") with the name set in live text, so it stays crisp in PDF.
-function PageHeader() {
-  return (
-    <div className="px-16 pt-14 relative z-10">
-      <div className="flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/rebellion-mark.png" alt="" className="h-8 w-auto" />
-          <span className="font-display text-[22px] font-bold tracking-[0.18em] uppercase text-[#0A0A0A] leading-none">Rebellion</span>
-        </div>
-        <div className="text-right font-mono text-[9px] tracking-[0.2em] uppercase leading-[1.7] text-neutral-600">
-          <div className="text-[#0A0A0A] font-semibold">Engineering tomorrow&apos;s</div>
-          <div>infrastructure.</div>
-        </div>
-      </div>
-      <div className="mt-5 flex items-center">
-        <div className="h-[3px] w-16 bg-[#FC0A01]" />
-        <div className="h-px flex-1 bg-neutral-300" />
-      </div>
-    </div>
-  );
-}
-
-function ContactGrid() {
-  return (
-    <div className="flex items-start gap-10 relative z-10">
-      <div className="flex flex-col gap-1">
-        <span className="text-[8.5px] text-white/55 font-mono tracking-[0.2em] uppercase mb-0.5">Contact</span>
-        <span className="text-[10px] font-medium text-white/90 tracking-wide">+91 63811 41795</span>
-        <span className="text-[10px] font-medium text-white/90 tracking-wide">namojperiakumar@gmail.com</span>
-      </div>
-      <div className="w-px h-10 bg-white/15" />
-      <div className="flex flex-col gap-1">
-        <span className="text-[8.5px] text-white/55 font-mono tracking-[0.2em] uppercase mb-0.5">Location</span>
-        <span className="text-[10px] font-medium text-white/90 tracking-wide">Chennai, India</span>
-        <span className="text-[10px] font-medium text-white/90 tracking-wide">rebellionllp.com</span>
-      </div>
-    </div>
-  );
-}
-
-// Dark band sits at the foot of every page; the wordmark (red mark, white lettering) is made for it.
-function PageFooter({ page, total }: { page: number; total: number }) {
-  return (
-    <div className="relative w-full shrink-0">
-      <div className="h-[3px] w-full bg-[#FC0A01]" />
-      <div className="bg-[#0B0B0B] w-full px-16 py-5 flex justify-between items-center">
-        <div className="flex flex-col gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/rebellion-wordmark.png" alt="Rebellion" className="h-[17px] w-auto self-start" />
-          <span className="text-[8.5px] font-mono tracking-[0.2em] uppercase text-white/55">Page {String(page).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
-        </div>
-        <ContactGrid />
-      </div>
-    </div>
-  );
-}
+import { PRINT_EXACT, PageHeader, PageFooter, Signatory } from '../_components/letterhead';
 
 function OfferLetterContent() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -108,42 +46,28 @@ function OfferLetterContent() {
   const OfferLetterPage1 = () => (
     <div style={PRINT_EXACT} className="relative w-[210mm] h-[297mm] bg-white shadow-xl overflow-hidden flex flex-col box-border shrink-0 print:shadow-none print:break-after-page">
       <PageHeader />
-      <div className="flex-1 px-16 pt-12 relative z-10 flex flex-col text-[13px] leading-relaxed overflow-hidden">
+      <div className="flex-1 px-16 pt-12 relative z-10 flex flex-col text-[13.5px] leading-[1.75] overflow-hidden">
         <div className="mb-10">
           <div className="font-mono text-[9px] tracking-[0.25em] uppercase text-[#FC0A01] font-semibold mb-3">Rebellion LLP &middot; Confidential</div>
           <h1 className="font-display text-[34px] font-bold tracking-[0.04em] leading-none text-[#0A0A0A]">OFFER LETTER</h1>
         </div>
-        <div className="flex justify-between font-bold mb-10">
+        <div className="flex justify-between font-bold mb-8 max-w-[35rem]">
           <span>Dear {candidateName},</span>
           <span className="font-normal text-neutral-600">Date: {formatDate(issueDate, '[Issue Date]')}</span>
         </div>
-        <p className="mb-6">We are delighted to offer you the position of <span className="font-bold">{roleName}</span> at Rebellion. After a thorough evaluation of your application and qualifications, we are confident that your skills and passion make you an excellent fit for our innovative team. Congratulations!</p>
-        <p className="mb-6">This is a fully remote role commencing on <span className="font-bold">{formatDate(startDate, '[Start Date]')}</span>{employmentType === 'intern' ? <>, with an initial internship duration of <span className="font-bold">{duration}</span> months</> : ''}. You will report directly to Namoj Periakumar, Founder &amp; CEO of Rebellion, and collaborate closely with our dynamic team to contribute to meaningful and impactful projects.</p>
+        <p className="mb-6 max-w-[35rem]">We are delighted to offer you the position of <span className="font-bold">{roleName}</span> at Rebellion. After a thorough evaluation of your application and qualifications, we are confident that your skills and passion make you an excellent fit for our innovative team. Congratulations!</p>
+        <p className="mb-6 max-w-[35rem]">This is a fully remote role commencing on <span className="font-bold">{formatDate(startDate, '[Start Date]')}</span>{employmentType === 'intern' ? <>, with an initial internship duration of <span className="font-bold">{duration}</span> months</> : ''}. You will report directly to Namoj Periakumar, Founder &amp; CEO of Rebellion, and collaborate closely with our dynamic team to contribute to meaningful and impactful projects.</p>
         {employmentType === 'intern' ? (
-          <p className="mb-6">Please note that this is an unpaid position. However, based on your performance, there may be opportunities for an extension or transition to a paid role upon completion of the initial period. This role offers a unique chance to gain hands-on experience in your field within a fast-paced startup environment, contributing meaningfully to our mission from day one.</p>
+          <p className="mb-6 max-w-[35rem]">Please note that this is an unpaid position. However, based on your performance, there may be opportunities for an extension or transition to a paid role upon completion of the initial period. This role offers a unique chance to gain hands-on experience in your field within a fast-paced startup environment, contributing meaningfully to our mission from day one.</p>
         ) : (
-          <p className="mb-6">Please note that this is an unpaid position. However, based on your performance, there may be opportunities for a transition to a paid role. This role offers a unique chance to make a significant impact within a fast-paced startup environment, contributing meaningfully to our mission from day one.</p>
+          <p className="mb-6 max-w-[35rem]">Please note that this is an unpaid position. However, based on your performance, there may be opportunities for a transition to a paid role. This role offers a unique chance to make a significant impact within a fast-paced startup environment, contributing meaningfully to our mission from day one.</p>
         )}
-        <p className="mb-6">Detailed terms, expectations, and onboarding information are outlined on the following page of this document. We encourage you to review it carefully and reach out with any questions.</p>
-        <p className="mb-6">To accept this offer, please sign and return a duplicate copy of this letter by <span className="font-bold">{formatDate(acceptanceDeadline, '[Acceptance Deadline]')}</span>, confirming your agreement to the terms outlined.</p>
-        <p className="mb-6">We are genuinely excited to welcome you to Rebellion and look forward to the valuable contributions you will bring to our team!</p>
-        <div className="mt-auto flex justify-between w-full pb-4 px-12">
-          <div className="flex flex-col items-center text-center min-w-[160px]">
-            <div className="h-24 flex items-end justify-center mb-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/aanish-signature-centered.png" alt="HR Signature" className="h-20 w-auto object-contain" />
-            </div>
-            <div className="text-[14px] font-bold text-black leading-tight">Aanish Nithin</div>
-            <div className="text-[12px] text-neutral-700 mt-0.5">Human Resources</div>
-          </div>
-          <div className="flex flex-col items-center text-center min-w-[160px]">
-            <div className="h-24 flex items-end justify-center mb-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/namoj-signature-v2.png" alt="CEO Signature" className="h-24 w-auto object-contain" />
-            </div>
-            <div className="text-[14px] font-bold text-black leading-tight">Namoj Periakumar</div>
-            <div className="text-[12px] text-neutral-700 mt-0.5">Founder &amp; CEO</div>
-          </div>
+        <p className="mb-6 max-w-[35rem]">Detailed terms, expectations, and onboarding information are outlined on the following page of this document. We encourage you to review it carefully and reach out with any questions.</p>
+        <p className="mb-6 max-w-[35rem]">To accept this offer, please sign and return a duplicate copy of this letter by <span className="font-bold">{formatDate(acceptanceDeadline, '[Acceptance Deadline]')}</span>, confirming your agreement to the terms outlined.</p>
+        <p className="mb-6 max-w-[35rem]">We are genuinely excited to welcome you to Rebellion and look forward to the valuable contributions you will bring to our team!</p>
+        <div className="mt-auto flex justify-between w-full pb-8 pt-6 px-4">
+          <Signatory src="/aanish-signature-centered.png" alt="HR signature" name="Aanish Nithin" title="Human Resources" imgClass="h-16" />
+          <Signatory src="/namoj-signature-v2.png" alt="CEO signature" name="Namoj Periakumar" title="Founder &amp; CEO" imgClass="h-[88px]" />
         </div>
       </div>
       <PageFooter page={1} total={2} />
@@ -202,7 +126,6 @@ function OfferLetterContent() {
   if (mounted && !isAuthenticated) {
     return (
       <div className="h-screen bg-[#06080A] flex flex-col items-center justify-center font-sans selection:bg-white selection:text-black">
-        <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
         <form onSubmit={handleLogin} className="flex flex-col gap-6 w-80 relative z-10 p-8 border border-white/10 bg-[#0a0d14] rounded-md shadow-2xl">
           <div className="text-white text-center">
             <div className="text-2xl font-medium tracking-tight mb-1">Rebellion</div>
@@ -237,7 +160,6 @@ function OfferLetterContent() {
 
         {/* LEFT PANEL */}
         <div className="w-[340px] shrink-0 bg-[#06080A] flex flex-col p-8 gap-8 h-full overflow-y-auto border-r border-white/5 relative">
-          <div className="absolute inset-0 pointer-events-none opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
 
           <div className="relative z-10 flex flex-col h-full gap-8">
             {/* Header */}
