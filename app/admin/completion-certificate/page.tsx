@@ -238,6 +238,8 @@ function CompletionCertificateContent() {
               <span>Print to PDF</span>
             </button>
 
+            <p className="text-[11px] leading-relaxed text-white/60 -mt-4">In the print dialog choose Save as PDF, set Margins to None, turn off Headers and footers, and turn on Background graphics.</p>
+
             <div className="w-full h-px bg-gradient-to-r from-white/10 to-transparent my-1" />
 
             {/* Fields */}
