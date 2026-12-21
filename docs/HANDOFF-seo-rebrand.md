@@ -60,14 +60,9 @@ TierraTrace site
 
 ## 6. To do (in order)
 
-**A. User, now**
-1. Merge Rebellion PR seo-namolabs-cleanup, then deploy (npx opennextjs-cloudflare build then deploy).
-2. Merge TierraTraceWebsite PR #4 and deploy that site. Find out where tierratrace.in is hosted (the repo has an api folder, probably Vercel or Cloudflare). Then in Search Console add tierratrace.in as a Domain property (TXT record in whichever DNS hosts it) and Request indexing for its homepage, so the "At Namo Labs" snippet is replaced.
-3. **LinkedIn:** the company page "Namo Labs" ranks for the name. As page admin, rename it to Rebellion LLP, set website to https://rebellionllp.com, update tagline and About. Renaming keeps the 990+ followers. Also update the founder profile and any employees' "Namo Labs" job entries.
-4. Rename or replace in the same way: Instagram, X, YouTube, GitHub profile bios, Crunchbase or other directory listings, Google Business Profile or Maps if one exists, email signatures, invoices, the Resend and GoDaddy account names, job-board posts (Naukri, Internshala, Wellfound and so on), press mentions. Ask the owners of external mentions to edit.
-5. Tell Claude what the "Namo Labs Edition - By Namoj Periakumar" image is and where it lives.
-6. Send the real LinkedIn, X and Instagram URLs for Rebellion (GitHub issue #11) so the footer and sameAs schema stop pointing at unconfirmed handles.
-7. Keep namolabs.in renewed (expires 2027-06-03) and its Cloudflare redirect rule and TXT record in place. Turn on GoDaddy auto-renew for both domains.
+**A. Before the next session**
+1. Merge the open PRs (Rebellion site seo-namolabs-cleanup, TierraTraceWebsite #4) and deploy both. tierratrace.in is on Vercel (GoDaddy DNS), so merging to main deploys it.
+2. In Vercel for TierraTrace, set SUPPORT_EMAIL_FROM to an address on rebellionllp.com (the Resend domain is verified) and SUPPORT_EMAIL_TO to info@rebellionllp.com.
 
 **B. Claude, in a new session (after A1 and A2)**
 1. Re-check in Chrome: search "Namo Labs", "namolabs.in", "site:namolabs.in", "Rebellion LLP", "Rebellion TierraTrace". Log what still shows.
@@ -75,7 +70,7 @@ TierraTrace site
 3. Search Console, namolabs.in: check Change of Address status and the Removals entry; list any old URLs still indexed (Pages report) and make sure each 301s or 404s (the old /research/*, /insights/* paths 404 on the new domain, which is fine).
 4. Bing: the namolabs.in zone has a Bing verification CNAME. In Bing Webmaster Tools use Site Move (Change of Address) from namolabs.in to rebellionllp.com and submit the new sitemap; add IndexNow if wanted. Needs the user logged in.
 5. If a Google AI Overview or Knowledge Panel still names Namo Labs after the above: claim the knowledge panel if one appears and use its "Suggest edits"; use Google's "Report a legal issue" or feedback link only for wrong information.
-6. After TierraTrace redeploy: check the tierratrace.in snippet, then run the same for any other public property found in step 1.
+6. After the TierraTrace redeploy: request indexing for tierratrace.in in Search Console (it already has a verification TXT in GoDaddy DNS, so the property may exist) and check the snippet.
 
 ## 7. Timeline expectations
 
@@ -90,9 +85,3 @@ Up to about 6 months: the temporary removal expires on its own. By then the 301s
 - Redirect old pages to their matching page where one exists. Old pages with no equivalent (research and insights articles) return 404 on the new domain, which is the correct way for them to leave the index.
 - Site names and sitelinks are chosen by Google and cannot be edited; they update after re-crawl. WebSite structured data (name, alternateName) is the documented signal.
 - Third-party results (LinkedIn, directories) change only when their owners edit them; Google then re-crawls.
-
-## 9. Open questions
-
-- Is the LinkedIn "Namo Labs" company page administered by the same Google/LinkedIn user? (needed for A3)
-- Where is tierratrace.in hosted and who controls its DNS?
-- Real Rebellion LinkedIn, X and Instagram URLs (issue #11).
