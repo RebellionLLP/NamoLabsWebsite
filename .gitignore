@@ -75,3 +75,8 @@ public/segment sub logo/linkedin post namo labs.png
 # local audit / gap reports (keep on disk, not on GitHub)
 /namolabs-gap-analysis-report.md
 /namolabs-gap-analysis-report.html
+
+# OpenNext / Cloudflare
+.open-next
+.wrangler
+.dev.vars
