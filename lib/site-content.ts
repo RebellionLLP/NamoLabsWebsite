@@ -173,7 +173,7 @@ export const footerLinks: MenuLink[] = [
 export const socials = [
   { label: "LinkedIn", short: "in", href: "https://linkedin.com/company/rebellion" },
   { label: "X", short: "X", href: "https://twitter.com/rebellion" },
-  { label: "GitHub", short: "gh", href: "https://github.com/RebellionIndia" },
+  { label: "GitHub", short: "gh", href: "https://github.com/RebellionLLP" },
 ];
 
 export const interests = [

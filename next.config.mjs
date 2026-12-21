@@ -9,34 +9,14 @@ const nextConfig = {
     ],
   },
   async redirects() {
+    // Legacy namolabs.in pages (Namo Labs era). namolabs.in 301s every path to
+    // the same path on rebellionllp.com; these map the old pages that no longer
+    // exist to the closest current page so Google can transfer them.
     return [
-      // GA4 shows real historical traffic to these pre-restructuring URLs;
-      // both now 404 with no redirect in place.
-      {
-        source: "/products/dafs",
-        destination: "/platform/dafs",
-        permanent: true,
-      },
-      {
-        source: "/careers/open-application",
-        destination: "/careers/apply",
-        permanent: true,
-      },
-      // No current page maps 1:1 to this old URL; closest real match is
-      // the research-collaboration page.
-      {
-        source: "/contact/research",
-        destination: "/collaboration",
-        permanent: true,
-      },
-      // This post was removed with the old /blog; it has now been relaunched
-      // under /insights. Point the old URL at the new article to recover any
-      // residual link equity (GA4 showed real historical traffic here).
-      {
-        source: "/blog/nist-pqc-standards-2024-ml-kem-ml-dsa-explained",
-        destination: "/insights/nist-pqc-standards-ml-kem-ml-dsa-explained",
-        permanent: true,
-      },
+      { source: '/apply', destination: '/about', permanent: true },
+      { source: '/careers/:path*', destination: '/about', permanent: true },
+      { source: '/team', destination: '/about', permanent: true },
+      { source: '/contact', destination: '/', permanent: true },
     ];
   },
   async headers() {

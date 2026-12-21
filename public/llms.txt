@@ -18,10 +18,10 @@ Rebellion is a technology services and product company headquartered in India. W
 
 ## Key Facts
 
-- Founded by Namoj PeriaKumar
+- Rebellion LLP (formerly Namo Labs, namolabs.in). Founded by Namoj PeriaKumar
 - Based in India; serving global clients
 - Contact: info@rebellionllp.com | +91 63811 41795
-- GitHub: https://github.com/NamoLabsIndia
+- GitHub: https://github.com/RebellionLLP
 
 ## Key Pages
 
