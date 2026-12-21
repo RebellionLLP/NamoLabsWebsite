@@ -132,14 +132,10 @@ html { scroll-behavior: smooth; }
 /* ───────────── Print (internal admin letters) ───────────── */
 
 @media print {
-  @page {
-    size: A4;
-    margin: 0;
-  }
+  /* Page size is set per document (portrait letters, landscape certificate) in
+     the admin pages themselves; a global size/width here would override it. */
   html,
   body {
-    width: 210mm;
-    height: 100%;
     margin: 0 !important;
     padding: 0 !important;
     -webkit-print-color-adjust: exact !important;
