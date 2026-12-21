@@ -32,7 +32,7 @@ export const TASKS: Task[] = [
   {
     id: "RB-01",
     title: "Polish About page UI (minimum changes)",
-    url: "https://rebellion.in/about",
+    url: "https://rebellionllp.com/about",
     assignee: "Rishab",
     effort: "minimum",
     priority: "P1",
@@ -45,7 +45,7 @@ export const TASKS: Task[] = [
   {
     id: "RB-02",
     title: "Polish Team page UI (minimum changes)",
-    url: "https://rebellion.in/team",
+    url: "https://rebellionllp.com/team",
     assignee: "Rishab",
     effort: "minimum",
     priority: "P1",
@@ -58,7 +58,7 @@ export const TASKS: Task[] = [
   {
     id: "RB-03",
     title: "Fix TierraTrace 404 — create route or retarget links",
-    url: "https://rebellion.in/platform/tierratrace",
+    url: "https://rebellionllp.com/platform/tierratrace",
     assignee: "Rishab",
     effort: "fix",
     priority: "P0",
@@ -72,11 +72,11 @@ export const TASKS: Task[] = [
     id: "RB-04",
     title: "Add Solutions to navbar (desktop mega menu + mobile)",
     urls: [
-      "https://rebellion.in/solutions/governments",
-      "https://rebellion.in/solutions/organisations",
-      "https://rebellion.in/solutions/institutions",
-      "https://rebellion.in/solutions/startups",
-      "https://rebellion.in/solutions/msmes",
+      "https://rebellionllp.com/solutions/governments",
+      "https://rebellionllp.com/solutions/organisations",
+      "https://rebellionllp.com/solutions/institutions",
+      "https://rebellionllp.com/solutions/startups",
+      "https://rebellionllp.com/solutions/msmes",
     ],
     assignee: "Rishab",
     effort: "nav",
@@ -91,8 +91,8 @@ export const TASKS: Task[] = [
     id: "RB-05",
     title: "Surface Process + Collaboration in Company nav",
     urls: [
-      "https://rebellion.in/process",
-      "https://rebellion.in/collaboration",
+      "https://rebellionllp.com/process",
+      "https://rebellionllp.com/collaboration",
     ],
     assignee: "Rishab",
     effort: "nav",
@@ -108,7 +108,7 @@ export const TASKS: Task[] = [
   {
     id: "AY-01",
     title: "Major redesign — Careers page",
-    url: "https://rebellion.in/careers",
+    url: "https://rebellionllp.com/careers",
     assignee: "Ayush",
     effort: "major",
     priority: "P1",
@@ -121,7 +121,7 @@ export const TASKS: Task[] = [
   {
     id: "AY-02",
     title: "Major redesign + wire Apply form",
-    url: "https://rebellion.in/careers/apply",
+    url: "https://rebellionllp.com/careers/apply",
     assignee: "Ayush",
     effort: "major",
     priority: "P0",
@@ -134,7 +134,7 @@ export const TASKS: Task[] = [
   {
     id: "AY-03",
     title: "Major redesign — Our Process page",
-    url: "https://rebellion.in/process",
+    url: "https://rebellionllp.com/process",
     assignee: "Ayush",
     effort: "major",
     priority: "P1",
@@ -148,8 +148,8 @@ export const TASKS: Task[] = [
     id: "AY-04",
     title: "Careers ↔ Apply linking + empty-state QA",
     urls: [
-      "https://rebellion.in/careers",
-      "https://rebellion.in/careers/apply",
+      "https://rebellionllp.com/careers",
+      "https://rebellionllp.com/careers/apply",
     ],
     assignee: "Ayush",
     effort: "fix",
@@ -165,7 +165,7 @@ export const TASKS: Task[] = [
   {
     id: "AN-01",
     title: "Major redesign — Collaboration page",
-    url: "https://rebellion.in/collaboration",
+    url: "https://rebellionllp.com/collaboration",
     assignee: "Anirudh",
     effort: "major",
     priority: "P1",
@@ -178,7 +178,7 @@ export const TASKS: Task[] = [
   {
     id: "AN-02",
     title: "Research domain UI — Cryptography",
-    url: "https://rebellion.in/research/cryptography",
+    url: "https://rebellionllp.com/research/cryptography",
     assignee: "Anirudh",
     effort: "normal",
     priority: "P1",
@@ -191,7 +191,7 @@ export const TASKS: Task[] = [
   {
     id: "AN-03",
     title: "Research domain UI — Blockchain",
-    url: "https://rebellion.in/research/blockchain",
+    url: "https://rebellionllp.com/research/blockchain",
     assignee: "Anirudh",
     effort: "normal",
     priority: "P1",
@@ -202,7 +202,7 @@ export const TASKS: Task[] = [
   {
     id: "AN-04",
     title: "Research domain UI — AI",
-    url: "https://rebellion.in/research/ai",
+    url: "https://rebellionllp.com/research/ai",
     assignee: "Anirudh",
     effort: "normal",
     priority: "P1",
@@ -213,7 +213,7 @@ export const TASKS: Task[] = [
   {
     id: "AN-05",
     title: "Research domain UI — Quantum",
-    url: "https://rebellion.in/research/quantum",
+    url: "https://rebellionllp.com/research/quantum",
     assignee: "Anirudh",
     effort: "normal",
     priority: "P1",
@@ -224,7 +224,7 @@ export const TASKS: Task[] = [
   {
     id: "AN-06",
     title: "Research domain UI — Cloud",
-    url: "https://rebellion.in/research/cloud",
+    url: "https://rebellionllp.com/research/cloud",
     assignee: "Anirudh",
     effort: "normal",
     priority: "P1",
@@ -238,11 +238,11 @@ export const TASKS: Task[] = [
     id: "RB-06",
     title: "Missed: Solutions pages light QA after nav ships",
     urls: [
-      "https://rebellion.in/solutions/governments",
-      "https://rebellion.in/solutions/organisations",
-      "https://rebellion.in/solutions/institutions",
-      "https://rebellion.in/solutions/startups",
-      "https://rebellion.in/solutions/msmes",
+      "https://rebellionllp.com/solutions/governments",
+      "https://rebellionllp.com/solutions/organisations",
+      "https://rebellionllp.com/solutions/institutions",
+      "https://rebellionllp.com/solutions/startups",
+      "https://rebellionllp.com/solutions/msmes",
     ],
     assignee: "Rishab",
     effort: "minimum",
@@ -256,7 +256,7 @@ export const TASKS: Task[] = [
   {
     id: "RB-07",
     title: "Own & polish custom 404 error page",
-    url: "https://rebellion.in/this-page-does-not-exist",
+    url: "https://rebellionllp.com/this-page-does-not-exist",
     assignee: "Rishab",
     effort: "minimum",
     priority: "P1",
@@ -269,7 +269,7 @@ export const TASKS: Task[] = [
   {
     id: "AY-05",
     title: "Missed: Remove or quarantine fake homepage testimonials",
-    url: "https://rebellion.in/",
+    url: "https://rebellionllp.com/",
     assignee: "Ayush",
     effort: "fix",
     priority: "P0",
@@ -283,8 +283,8 @@ export const TASKS: Task[] = [
     id: "AN-07",
     title: "Missed: Research updates / newsletter dead UI",
     urls: [
-      "https://rebellion.in/research",
-      "https://rebellion.in/",
+      "https://rebellionllp.com/research",
+      "https://rebellionllp.com/",
     ],
     assignee: "Anirudh",
     effort: "fix",

@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/api/'],
       },
     ],
-    sitemap: 'https://rebellion.in/sitemap.xml',
-    host: 'https://rebellion.in',
+    sitemap: 'https://rebellionllp.com/sitemap.xml',
+    host: 'https://rebellionllp.com',
   };
 }

@@ -6,7 +6,7 @@ import LegalDocument, {
   LegalSection,
 } from "@/components/legal/LegalDocument";
 
-const BASE_URL = "https://rebellion.in";
+const BASE_URL = "https://rebellionllp.com";
 const LAST_UPDATED = "July 23, 2026";
 
 export const metadata = {
@@ -127,10 +127,10 @@ const sections: LegalSection[] = [
         to, correction of, or deletion of your personal data, and you may withdraw
         any consent you have given. To exercise these rights, email us at{" "}
         <a
-          href="mailto:info@rebellion.in"
+          href="mailto:info@rebellionllp.com"
           className="text-rb-deep font-medium hover:underline"
         >
-          info@rebellion.in
+          info@rebellionllp.com
         </a>
         .
       </LegalP>
@@ -197,10 +197,10 @@ const sections: LegalSection[] = [
         If you have any questions about this Privacy Policy or how we handle your
         data, contact <strong>Rebellion</strong>, Chennai, Tamil Nadu, India —{" "}
         <a
-          href="mailto:info@rebellion.in"
+          href="mailto:info@rebellionllp.com"
           className="text-rb-deep font-medium hover:underline"
         >
-          info@rebellion.in
+          info@rebellionllp.com
         </a>{" "}
         · +91 6381141795. You can also reach us through our{" "}
         <Link href="/#contact" className="text-rb-deep font-medium hover:underline">
@@ -227,7 +227,7 @@ export default function PrivacyPage() {
             This Privacy Policy explains how <strong>Rebellion</strong>{" "}
             (&ldquo;Rebellion&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects,
             uses, and protects your personal information when you use{" "}
-            <strong>rebellion.in</strong>. We are committed to collecting as little
+            <strong>rebellionllp.com</strong>. We are committed to collecting as little
             personal data as possible and never selling it.
           </LegalP>
         }

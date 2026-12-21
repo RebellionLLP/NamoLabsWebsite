@@ -3,7 +3,7 @@
 // No customers, metrics or testimonials are invented.
 
 export const TAGLINE = "Driving Technology for mankind";
-export const CONTACT_EMAIL = "info@rebellion.in";
+export const CONTACT_EMAIL = "info@rebellionllp.com";
 export const CONTACT_PHONE = "+91 63811 41795";
 export const CONTACT_PHONE_HREF = "+916381141795";
 export const LOCATION = "Tamil Nadu, IN";

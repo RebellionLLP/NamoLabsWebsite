@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AboutView from "@/components/site/AboutView";
 
-const BASE_URL = "https://rebellion.in";
+const BASE_URL = "https://rebellionllp.com";
 
 export const metadata: Metadata = {
   title: "About Us",

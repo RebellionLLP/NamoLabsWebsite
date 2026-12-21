@@ -400,8 +400,8 @@ function UrlList({ task }: { task: Task }) {
   return (
     <ul className="space-y-1">
       {list.map((u) => {
-        const path = u.replace("https://rebellion.in", "") || "/";
-        const internal = u.startsWith("https://rebellion.in") || u.startsWith("/");
+        const path = u.replace("https://rebellionllp.com", "") || "/";
+        const internal = u.startsWith("https://rebellionllp.com") || u.startsWith("/");
         const href = internal
           ? path.startsWith("http")
             ? path

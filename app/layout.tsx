@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 // Fonts ship with the site (Fontsource, OFL) instead of being fetched from
-// Google at build time, which failed on Vercel's build servers.
+// Google at build time, which can fail on remote build servers.
 // Be Vietnam Pro is the body face (internal admin letters); Inter Tight is
 // --font-sans; Tomorrow and IBM Plex Mono are the marketing site faces.
 import "@fontsource/be-vietnam-pro/latin-300.css";
@@ -24,7 +24,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import Script from "next/script";
 
-const BASE_URL = "https://rebellion.in";
+const BASE_URL = "https://rebellionllp.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -117,7 +117,7 @@ const organizationSchema = {
     addressRegion: "Tamil Nadu",
   },
   telephone: "+916381141795",
-  email: "info@rebellion.in",
+  email: "info@rebellionllp.com",
   sameAs: [
     "https://github.com/RebellionIndia",
     "https://linkedin.com/company/rebellion",
@@ -127,7 +127,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+916381141795",
-    email: "info@rebellion.in",
+    email: "info@rebellionllp.com",
     contactType: "customer support",
     areaServed: "Worldwide",
     availableLanguage: "English",
@@ -143,7 +143,7 @@ const localBusinessSchema = {
   description: "Technology services and product company working across fintech, climate, blockchain, payments and research.",
   url: BASE_URL,
   telephone: "+916381141795",
-  email: "info@rebellion.in",
+  email: "info@rebellionllp.com",
   address: {
     "@type": "PostalAddress",
     addressCountry: "IN",

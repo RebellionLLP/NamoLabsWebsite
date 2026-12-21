@@ -16,14 +16,14 @@ export function getResend(): Resend {
 }
 
 /**
- * Verified sender on the rebellion.in domain. Falls back to Resend's shared
+ * Verified sender on the rebellionllp.com domain. Falls back to Resend's shared
  * onboarding sender, which only delivers to the Resend account owner's own
- * address — set CONTACT_FROM_EMAIL once rebellion.in is verified.
+ * address — set CONTACT_FROM_EMAIL once rebellionllp.com is verified.
  */
 export const FROM_EMAIL =
   process.env.CONTACT_FROM_EMAIL || 'Rebellion <onboarding@resend.dev>';
 
-export const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'info@rebellion.in';
+export const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'info@rebellionllp.com';
 
 /**
  * Career applications are routed to a dedicated hiring inbox when one is

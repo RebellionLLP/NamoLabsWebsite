@@ -6,13 +6,13 @@ import LegalDocument, {
   LegalSection,
 } from "@/components/legal/LegalDocument";
 
-const BASE_URL = "https://rebellion.in";
+const BASE_URL = "https://rebellionllp.com";
 const LAST_UPDATED = "July 23, 2026";
 
 export const metadata = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of the Rebellion website (rebellion.in), including acceptable use, intellectual property, disclaimers, and governing law.",
+    "The terms that govern your use of the Rebellion website (rebellionllp.com), including acceptable use, intellectual property, disclaimers, and governing law.",
   alternates: {
     canonical: `${BASE_URL}/terms`,
   },
@@ -37,7 +37,7 @@ const sections: LegalSection[] = [
     heading: "1. Acceptance of these terms",
     body: (
       <LegalP>
-        By accessing or using rebellion.in (the &ldquo;Site&rdquo;), you agree to
+        By accessing or using rebellionllp.com (the &ldquo;Site&rdquo;), you agree to
         be bound by these Terms of Service. If you do not agree with any part of
         them, please do not use the Site.
       </LegalP>
@@ -171,10 +171,10 @@ const sections: LegalSection[] = [
         Questions about these Terms can be sent to <strong>Rebellion</strong>,
         Chennai, Tamil Nadu, India —{" "}
         <a
-          href="mailto:info@rebellion.in"
+          href="mailto:info@rebellionllp.com"
           className="text-rb-deep font-medium hover:underline"
         >
-          info@rebellion.in
+          info@rebellionllp.com
         </a>
         , or through our{" "}
         <Link href="/#contact" className="text-rb-deep font-medium hover:underline">
@@ -199,7 +199,7 @@ export default function TermsPage() {
         intro={
           <LegalP>
             These Terms of Service (&ldquo;Terms&rdquo;) govern your use of{" "}
-            <strong>rebellion.in</strong>, operated by{" "}
+            <strong>rebellionllp.com</strong>, operated by{" "}
             <strong>Rebellion</strong>. Please read them carefully before using
             the Site.
           </LegalP>
