@@ -24,7 +24,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import Script from "next/script";
 
-const BASE_URL = "https://rebellion.in";
+const BASE_URL = "https://rebellionllp.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -117,7 +117,7 @@ const organizationSchema = {
     addressRegion: "Tamil Nadu",
   },
   telephone: "+916381141795",
-  email: "info@rebellion.in",
+  email: "info@rebellionllp.com",
   sameAs: [
     "https://github.com/RebellionIndia",
     "https://linkedin.com/company/rebellion",
@@ -127,7 +127,7 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+916381141795",
-    email: "info@rebellion.in",
+    email: "info@rebellionllp.com",
     contactType: "customer support",
     areaServed: "Worldwide",
     availableLanguage: "English",
@@ -143,7 +143,7 @@ const localBusinessSchema = {
   description: "Technology services and product company working across fintech, climate, blockchain, payments and research.",
   url: BASE_URL,
   telephone: "+916381141795",
-  email: "info@rebellion.in",
+  email: "info@rebellionllp.com",
   address: {
     "@type": "PostalAddress",
     addressCountry: "IN",

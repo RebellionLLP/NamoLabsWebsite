@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 
-const BASE_URL = 'https://rebellion.in';
+const BASE_URL = 'https://rebellionllp.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

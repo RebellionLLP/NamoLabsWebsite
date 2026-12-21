@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Internal website sprint board for Ayush, Rishab, and Anirudh — Rebellion project management.",
   robots: { index: false, follow: false },
   alternates: {
-    canonical: "https://rebellion.in/task",
+    canonical: "https://rebellionllp.com/task",
   },
 };
 

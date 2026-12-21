@@ -45,7 +45,7 @@ function ContactGrid() {
       <div className="flex flex-col gap-1.5">
         <span className="text-[8.5px] text-white/40 font-mono tracking-[0.2em] uppercase mb-1">Location</span>
         <span className="text-[10.5px] font-medium text-white/90 tracking-wide">Chennai, India</span>
-        <span className="text-[10.5px] font-medium text-white/90 tracking-wide">rebellion.in</span>
+        <span className="text-[10.5px] font-medium text-white/90 tracking-wide">rebellionllp.com</span>
       </div>
     </div>
   );
