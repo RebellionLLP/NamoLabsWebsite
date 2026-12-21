@@ -95,8 +95,10 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${BASE_URL}/#organization`,
   name: "Rebellion",
-  alternateName: "Rebellion",
+  alternateName: ["Rebellion LLP"],
+  legalName: "Rebellion LLP",
   url: BASE_URL,
   logo: {
     "@type": "ImageObject",
@@ -119,7 +121,7 @@ const organizationSchema = {
   telephone: "+916381141795",
   email: "info@rebellionllp.com",
   sameAs: [
-    "https://github.com/RebellionIndia",
+    "https://github.com/RebellionLLP",
     "https://linkedin.com/company/rebellion",
     "https://twitter.com/rebellion",
     "https://instagram.com/rebellion",
@@ -154,16 +156,19 @@ const localBusinessSchema = {
   priceRange: "$$$$",
   openingHours: "Mo-Fr 09:00-18:00",
   sameAs: [
-    "https://github.com/RebellionIndia",
+    "https://github.com/RebellionLLP",
   ],
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${BASE_URL}/#website`,
   name: "Rebellion",
+  alternateName: ["Rebellion LLP"],
   url: BASE_URL,
   description: "Driving Technology for mankind.",
+  publisher: { "@id": `${BASE_URL}/#organization` },
 };
 
 export default function RootLayout({

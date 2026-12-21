@@ -6,11 +6,11 @@ brand
 
 ## Users
 
-Highly-skilled technical candidates (senior engineers, ML researchers, cryptographers, blockchain developers) evaluating whether Namo Labs is the right next move. They are evaluating the company as seriously as the company is evaluating them. Secondary audience: enterprise partners and investors researching the company.
+Highly-skilled technical candidates (senior engineers, ML researchers, cryptographers, blockchain developers) evaluating whether Rebellion is the right next move. They are evaluating the company as seriously as the company is evaluating them. Secondary audience: enterprise partners and investors researching the company.
 
 ## Product Purpose
 
-The Namo Labs website communicates the company's identity, mission, and credibility as a serious deep-tech research lab. The careers page specifically must win the trust and imagination of top-tier technical talent. Success looks like a qualified candidate feeling genuine excitement and confidence that this is a place worthy of their skills.
+The Rebellion website communicates the company's identity, mission, and credibility as a serious deep-tech research lab. The careers page specifically must win the trust and imagination of top-tier technical talent. Success looks like a qualified candidate feeling genuine excitement and confidence that this is a place worthy of their skills.
 
 ## Brand Personality
 
@@ -31,7 +31,7 @@ The brand is not a startup trying to look cool. It is a serious research-and-eng
 2. **Precision is a feature.** Typography, spacing, and copywriting at the same standard as the engineering. Sloppiness in the interface contradicts the brand claim.
 3. **Quiet ambition.** The work is serious. The page should feel serious without being intimidating. Gravitas, not hype.
 4. **Earn trust, don't demand it.** Every section should give the candidate something specific — a real belief, a real principle, a real person — not a generic promise.
-5. **One voice throughout.** The page is a single continuous argument for why a talented person should choose Namo Labs. Every section must advance that argument, not just exist.
+5. **One voice throughout.** The page is a single continuous argument for why a talented person should choose Rebellion. Every section must advance that argument, not just exist.
 
 ## Accessibility & Inclusion
 
