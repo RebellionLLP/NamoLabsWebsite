@@ -88,7 +88,6 @@ export type WorkItem = {
   plate: Plate;
   href: string;
   external?: boolean;
-  interest?: string;
 };
 
 // The carousel: the two products first, then the sectors we serve.
@@ -106,32 +105,28 @@ export const work: WorkItem[] = [
     tag: "Product · Payments",
     body: "Offline payments: pay and get paid when the network drops out.",
     plate: "signal",
-    href: "/#contact",
-    interest: "BluPay",
+    href: "/products#blupay",
   },
   {
     title: "Fintech Platforms",
     tag: "Fintech",
     body: "Lending, wallet and banking integrations.",
     plate: "ledger",
-    href: "/#contact",
-    interest: "Fintech & payments",
+    href: "/services#payments",
   },
   {
     title: "Blockchain Systems",
     tag: "Blockchain",
     body: "Ledgers, smart contracts and provenance.",
     plate: "chain",
-    href: "/#contact",
-    interest: "Blockchain & climate tech",
+    href: "/services#blockchain",
   },
   {
     title: "Applied Research",
     tag: "Research",
     body: "From new idea to working prototype.",
     plate: "lab",
-    href: "/#contact",
-    interest: "Research & development",
+    href: "/research",
   },
 ];
 
@@ -141,38 +136,43 @@ export const menu: { heading: string; links: MenuLink[] }[] = [
   {
     heading: "Products",
     links: [
+      { label: "All products", href: "/products" },
       { label: "TierraTrace", href: "https://www.tierratrace.in", external: true },
-      { label: "BluPay", href: "/#work" },
+      { label: "BluPay", href: "/products#blupay" },
     ],
   },
   {
-    heading: "Sectors",
-    links: sectors.map((s) => ({ label: s.name, href: "/#work" })),
+    heading: "Services",
+    links: [
+      { label: "All services", href: "/services" },
+      { label: "Engineering", href: "/services#product" },
+      { label: "Payments", href: "/services#payments" },
+      { label: "Blockchain", href: "/services#blockchain" },
+    ],
   },
   {
     heading: "Company",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Services", href: "/#services" },
-      { label: "Principles", href: "/#principles" },
-      { label: "Contact", href: "/#contact" },
+      { label: "Research", href: "/research" },
+      { label: "Careers", href: "/careers" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
 
 export const footerLinks: MenuLink[] = [
   { label: "About us", href: "/about" },
-  { label: "Services", href: "/#services" },
-  { label: "Products", href: "/#work" },
-  { label: "Principles", href: "/#principles" },
+  { label: "Services", href: "/services" },
+  { label: "Products", href: "/products" },
+  { label: "Research", href: "/research" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact", href: "/contact" },
   { label: "TierraTrace", href: "https://www.tierratrace.in", external: true },
-  { label: "BluPay", href: "/#work" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 export const socials = [
-  { label: "LinkedIn", short: "in", href: "https://linkedin.com/company/rebellion" },
-  { label: "X", short: "X", href: "https://twitter.com/rebellion" },
+  { label: "LinkedIn", short: "in", href: "https://www.linkedin.com/company/rebellion1" },
   { label: "GitHub", short: "gh", href: "https://github.com/RebellionLLP" },
 ];
 
@@ -183,5 +183,55 @@ export const interests = [
   "Research & development",
   "TierraTrace",
   "BluPay",
+  "Careers",
   "Something else",
+] as const;
+
+export const careerAreas = [
+  {
+    id: "product-engineering",
+    label: "Product engineering",
+    summary: "Web, mobile and backend systems taken from early architecture through production operations.",
+  },
+  {
+    id: "fintech-payments",
+    label: "Fintech & payments",
+    summary: "Payment flows, wallets and offline-resilient financial systems like BluPay.",
+  },
+  {
+    id: "blockchain-climate",
+    label: "Blockchain & climate tech",
+    summary: "Traceability, verifiable ledgers and supply-chain platforms like TierraTrace.",
+  },
+  {
+    id: "research-development",
+    label: "Research & development",
+    summary: "Applied discovery, technical prototypes and foundational systems work ahead of a build.",
+  },
+] as const;
+
+export const careerTrackOptions = [
+  "Product engineering",
+  "Fintech & payments",
+  "Blockchain & climate tech",
+  "Research & development",
+  "General / other",
+] as const;
+
+export const careerProcessSteps = [
+  {
+    step: "01",
+    title: "Share your work",
+    body: "Send a short note with links to systems, code, research or products you have built. We read every submission directly.",
+  },
+  {
+    step: "02",
+    title: "Direct technical conversation",
+    body: "If your work lines up with what we are building, we set up a focused conversation with the engineers doing the work.",
+  },
+  {
+    step: "03",
+    title: "Deep dive & mutual fit",
+    body: "We walk through real architecture, trade-offs and expectations together so both sides can decide with clarity.",
+  },
 ] as const;

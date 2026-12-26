@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { FOUNDED, LOCATION } from "@/lib/site-content";
 import TouchLogo from "./TouchLogo";
-import { EASE, Lines, Plate } from "./ui";
+import { EASE, Lines, Plate, plateSources } from "./ui";
 
 // Orange panel outline from the reference: a diagonal rising from the
 // headline band, and a notch cut out of the bottom-right corner.
@@ -19,6 +19,10 @@ export default function Hero() {
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="relative bg-char">
+      {/* Both frames are in the HTML; fetch only the photo this screen shows, early. */}
+      <link rel="preload" as="image" media="(min-width: 1024px)" href={plateSources("monolith", 11, 1800, 900).src} imageSrcSet={plateSources("monolith", 11, 1800, 900).srcSet} imageSizes="100vw" fetchPriority="high" />
+      <link rel="preload" as="image" media="(max-width: 1023.98px)" href={plateSources("monolith", 11, 1100, 900).src} imageSrcSet={plateSources("monolith", 11, 1100, 900).srcSet} imageSizes="620px" fetchPriority="high" />
+
       {/* ── Desktop: one composed frame ── */}
       <div className="relative hidden h-[max(100svh,680px)] overflow-hidden lg:block">
         {/* Photo plate across the top */}
@@ -90,36 +94,13 @@ export default function Hero() {
         >
           <TouchLogo className="w-[clamp(220px,22vw,390px)]" tone="char" />
         </motion.div>
-
-        {/* Headline */}
-        <div className="absolute bottom-0 left-0 flex h-[42%] w-[62.5%] flex-col justify-between px-8 pb-6 pt-9">
-          <Lines
-            as="h1"
-            id="hero-title"
-            delay={0.7}
-            lines={["Driving technology", "for mankind."]}
-            className="display text-[clamp(34px,3.5vw,64px)] text-char"
-          />
-          <div className="flex items-end justify-between gap-6">
-            <motion.p
-              className="max-w-[440px] text-[11.5px] leading-[1.6] text-char"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.2 }}
-            >
-              From offline payments to climate traceability, Rebellion designs, builds and runs technology that
-              people rely on, for businesses and communities alike.
-            </motion.p>
-            <span className="label text-char">Vol.01</span>
-          </div>
-        </div>
       </div>
 
       {/* ── Mobile and tablet: stacked ── */}
       <div className="lg:hidden">
         <div className="relative h-[56svh] min-h-[380px] overflow-hidden">
           <motion.div className="absolute inset-0" initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 2, ease: EASE }}>
-            <Plate kind="monolith" seed={11} w={1100} h={900} className="grain h-full w-full" alt="Concrete monoliths against an overcast sky" />
+            <Plate kind="monolith" seed={11} w={1100} h={900} sizes="620px" className="grain h-full w-full" alt="Concrete monoliths against an overcast sky" />
           </motion.div>
           <TouchLogo className="!absolute left-4 top-[25px] w-[132px] text-rb sm:left-5 sm:w-[176px]" tone="char" />
           <div className="label absolute bottom-0 right-0 flex w-[64%] justify-between bg-rb px-5 py-4 text-char [clip-path:polygon(28px_0,100%_0,100%_100%,0_100%,0_28px)]">
@@ -127,13 +108,30 @@ export default function Hero() {
             <span>Est.{FOUNDED}</span>
           </div>
         </div>
-        <div className="bg-paper px-5 pb-8 pt-8">
-          <Lines as="h1" lines={["Driving technology", "for mankind."]} className="display text-[clamp(30px,8.6vw,52px)] text-char" />
-          <p className="mt-6 max-w-md text-[12px] leading-[1.6] text-char">
+      </div>
+
+      {/* ── Headline: one H1, stacked under the photo on small screens and set
+          into the paper block on desktop ── */}
+      <div className="bg-paper px-5 pb-8 pt-8 lg:absolute lg:bottom-0 lg:left-0 lg:flex lg:h-[42%] lg:w-[62.5%] lg:flex-col lg:justify-between lg:bg-transparent lg:px-8 lg:pb-6 lg:pt-9">
+        <h1 id="hero-title">
+          <span className="label mb-4 block text-rb-deep">Rebellion LLP </span>
+          <Lines
+            as="span"
+            delay={0.2}
+            lines={["Driving technology", "for mankind."]}
+            className="display block text-[clamp(30px,8.6vw,52px)] text-char lg:text-[clamp(34px,3.5vw,64px)]"
+          />
+        </h1>
+        <div className="mt-6 flex items-end justify-between gap-6 lg:mt-0">
+          <p className="max-w-md text-[12px] leading-[1.6] text-char lg:max-w-[440px] lg:text-[11.5px]">
             From offline payments to climate traceability, Rebellion designs, builds and runs technology that
             people rely on, for businesses and communities alike.
           </p>
+          <span className="label hidden text-char lg:block">Vol.01</span>
         </div>
+      </div>
+
+      <div className="lg:hidden">
         <div className="bg-rb px-5 pb-10 pt-6 text-char [clip-path:polygon(0_0,100%_0,100%_calc(100%-36px),calc(100%-36px)_100%,0_100%)]">
           <p className="max-w-md text-[12px] leading-[1.6]">
             One engineering team across fintech, climate, blockchain, payments and research. Services and

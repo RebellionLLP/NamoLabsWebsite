@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { work, type WorkItem } from "@/lib/site-content";
@@ -14,6 +15,7 @@ function Card({ item, index }: { item: WorkItem; index: number }) {
           seed={70 + index}
           w={1000}
           h={700}
+          sizes="(min-width: 1024px) 40vw, (min-width: 640px) 58vw, 86vw"
           className="grain h-full w-full transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.06]"
         />
         <span className="label absolute left-4 top-4 bg-white px-3 py-2 text-char">{item.tag}</span>
@@ -40,9 +42,9 @@ function Card({ item, index }: { item: WorkItem; index: number }) {
       </a>
     );
   return (
-    <button type="button" className={cls} onClick={() => openContact(item.interest)}>
+    <Link href={item.href} className={cls}>
       {body}
-    </button>
+    </Link>
   );
 }
 

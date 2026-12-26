@@ -12,7 +12,7 @@ export default function Cta() {
   return (
     <section ref={ref} aria-labelledby="cta-title" className="relative overflow-hidden bg-char text-white">
       <motion.div className="absolute inset-[-14%_0]" style={{ y }}>
-        <Plate kind="towers" seed={5} w={1800} h={1000} className="grain h-full w-full" />
+        <Plate kind="towers" seed={5} w={1800} h={1000} sizes="(min-width: 1024px) 100vw, 1400px" className="grain h-full w-full" />
       </motion.div>
       <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/20" />
 

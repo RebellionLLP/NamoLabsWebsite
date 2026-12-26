@@ -5,32 +5,19 @@ import LegalDocument, {
   LegalList,
   LegalSection,
 } from "@/components/legal/LegalDocument";
+import JsonLd from "@/components/site/JsonLd";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 
-const BASE_URL = "https://rebellionllp.com";
 const LAST_UPDATED = "July 23, 2026";
 
-export const metadata = {
+const page = {
   title: "Terms of Service",
   description:
-    "The terms that govern your use of the Rebellion website (rebellionllp.com), including acceptable use, intellectual property, disclaimers, and governing law.",
-  alternates: {
-    canonical: `${BASE_URL}/terms`,
-  },
+    "The terms that govern your use of the Rebellion LLP website, including acceptable use, intellectual property, disclaimers and governing law.",
+  path: "/terms",
 };
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Terms of Service",
-  description: metadata.description,
-  url: `${BASE_URL}/terms`,
-  dateModified: "2026-07-23",
-  publisher: {
-    "@type": "Organization",
-    name: "Rebellion",
-    url: BASE_URL,
-  },
-};
+export const metadata = pageMetadata(page);
 
 const sections: LegalSection[] = [
   {
@@ -177,7 +164,7 @@ const sections: LegalSection[] = [
           info@rebellionllp.com
         </a>
         , or through our{" "}
-        <Link href="/#contact" className="text-rb-deep font-medium hover:underline">
+        <Link href="/contact" className="text-rb-deep font-medium hover:underline">
           contact page
         </Link>
         .
@@ -189,10 +176,7 @@ const sections: LegalSection[] = [
 export default function TermsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
-      />
+      <JsonLd graph={pageSchema({ ...page, name: page.title, dateModified: "2026-07-23" })} />
       <LegalDocument
         title="Terms of Service"
         lastUpdated={LAST_UPDATED}

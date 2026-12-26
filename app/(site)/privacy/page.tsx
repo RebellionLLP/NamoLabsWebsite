@@ -5,32 +5,19 @@ import LegalDocument, {
   LegalList,
   LegalSection,
 } from "@/components/legal/LegalDocument";
+import JsonLd from "@/components/site/JsonLd";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 
-const BASE_URL = "https://rebellionllp.com";
 const LAST_UPDATED = "July 23, 2026";
 
-export const metadata = {
+const page = {
   title: "Privacy Policy",
   description:
-    "How Rebellion collects, uses, and protects your personal information. We collect as little as possible and never sell your data.",
-  alternates: {
-    canonical: `${BASE_URL}/privacy`,
-  },
+    "How Rebellion LLP collects, uses and protects your personal information. We collect as little as possible and never sell your data.",
+  path: "/privacy",
 };
 
-const pageSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  name: "Privacy Policy",
-  description: metadata.description,
-  url: `${BASE_URL}/privacy`,
-  dateModified: "2026-07-23",
-  publisher: {
-    "@type": "Organization",
-    name: "Rebellion",
-    url: BASE_URL,
-  },
-};
+export const metadata = pageMetadata(page);
 
 const sections: LegalSection[] = [
   {
@@ -203,7 +190,7 @@ const sections: LegalSection[] = [
           info@rebellionllp.com
         </a>{" "}
         · +91 6381141795. You can also reach us through our{" "}
-        <Link href="/#contact" className="text-rb-deep font-medium hover:underline">
+        <Link href="/contact" className="text-rb-deep font-medium hover:underline">
           contact page
         </Link>
         .
@@ -215,10 +202,7 @@ const sections: LegalSection[] = [
 export default function PrivacyPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
-      />
+      <JsonLd graph={pageSchema({ ...page, name: page.title, dateModified: "2026-07-23" })} />
       <LegalDocument
         title="Privacy Policy"
         lastUpdated={LAST_UPDATED}

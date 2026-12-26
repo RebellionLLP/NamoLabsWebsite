@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { BASE_URL, HOME_DESCRIPTION, HOME_TITLE } from "@/lib/seo";
 // Fonts ship with the site (Fontsource, OFL) instead of being fetched from
 // Google at build time, which can fail on remote build servers.
 // Be Vietnam Pro is the body face (internal admin letters); Inter Tight is
@@ -24,151 +25,20 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import Script from "next/script";
 
-const BASE_URL = "https://rebellionllp.com";
-
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Rebellion — Driving Technology for mankind",
+    default: HOME_TITLE,
     template: "%s | Rebellion LLP",
   },
-  description:
-    "Rebellion is a technology services and product company working across fintech, climate, blockchain, payments and research — makers of TierraTrace and BluPay.",
-  keywords: [
-    "technology services", "fintech", "climate tech", "blockchain", "payments",
-    "offline payments", "BluPay", "TierraTrace", "research", "India", "rebellion",
-  ],
-  authors: [{ name: "Rebellion", url: BASE_URL }],
-  creator: "Rebellion",
-  publisher: "Rebellion",
-
+  description: HOME_DESCRIPTION,
+  applicationName: "Rebellion",
+  authors: [{ name: "Rebellion LLP", url: BASE_URL }],
+  creator: "Rebellion LLP",
+  publisher: "Rebellion LLP",
   // Icons come from app/icon.png, app/apple-icon.png and app/favicon.ico.
-
-  // Open Graph (for link previews + Google's rich results)
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    url: BASE_URL,
-    siteName: "Rebellion",
-    title: "Rebellion — Driving Technology for mankind",
-    description:
-      "Technology services and products across fintech, climate, blockchain, payments and research.",
-    images: [
-      {
-        url: "/brand/og.png",
-        width: 1200,
-        height: 1200,
-        alt: "Rebellion",
-      },
-    ],
-  },
-
-  // Twitter card
-  twitter: {
-    card: "summary",
-    title: "Rebellion — Driving Technology for mankind",
-    description:
-      "Technology services and products across fintech, climate, blockchain, payments and research.",
-    images: ["/brand/og.png"],
-  },
-
-  // Canonical URL
-  alternates: {
-    canonical: BASE_URL,
-  },
-
-  // Robots
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-};
-
-// JSON-LD schemas
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${BASE_URL}/#organization`,
-  name: "Rebellion",
-  alternateName: ["Rebellion LLP"],
-  legalName: "Rebellion LLP",
-  url: BASE_URL,
-  logo: {
-    "@type": "ImageObject",
-    url: `${BASE_URL}/brand/rebellion-mark.png`,
-    width: 512,
-    height: 512,
-  },
-  description:
-    "Rebellion is a technology services and product company working across fintech, climate, blockchain, payments and research.",
-  foundingDate: "2023",
-  foundingLocation: {
-    "@type": "Place",
-    addressCountry: "IN",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "IN",
-    addressRegion: "Tamil Nadu",
-  },
-  telephone: "+916381141795",
-  email: "info@rebellionllp.com",
-  sameAs: [
-    "https://github.com/RebellionLLP",
-    "https://linkedin.com/company/rebellion",
-    "https://twitter.com/rebellion",
-    "https://instagram.com/rebellion",
-  ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+916381141795",
-    email: "info@rebellionllp.com",
-    contactType: "customer support",
-    areaServed: "Worldwide",
-    availableLanguage: "English",
-    url: `${BASE_URL}/#contact`,
-  },
-};
-
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": `${BASE_URL}/#local-business`,
-  name: "Rebellion",
-  description: "Technology services and product company working across fintech, climate, blockchain, payments and research.",
-  url: BASE_URL,
-  telephone: "+916381141795",
-  email: "info@rebellionllp.com",
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "IN",
-    addressRegion: "Tamil Nadu",
-  },
-  logo: `${BASE_URL}/brand/rebellion-mark.png`,
-  image: `${BASE_URL}/brand/rebellion-mark.png`,
-  priceRange: "$$$$",
-  openingHours: "Mo-Fr 09:00-18:00",
-  sameAs: [
-    "https://github.com/RebellionLLP",
-  ],
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${BASE_URL}/#website`,
-  name: "Rebellion",
-  alternateName: ["Rebellion LLP"],
-  url: BASE_URL,
-  description: "Driving Technology for mankind.",
-  publisher: { "@id": `${BASE_URL}/#organization` },
+  // Canonical, Open Graph and robots are set per page (lib/seo.ts), so error
+  // pages and internal tools never inherit the homepage's.
 };
 
 export default function RootLayout({
@@ -206,20 +76,6 @@ export default function RootLayout({
               }
             `,
           }}
-        />
-        {/* JSON-LD Structured Data — plain <script>, not next/script, so it's
-            present in the server-rendered HTML rather than injected after hydration */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         {children}
       </body>

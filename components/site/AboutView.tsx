@@ -26,6 +26,8 @@ export default function AboutView() {
               seed={19}
               w={1800}
               h={900}
+              priority
+              sizes="(min-width: 1024px) 100vw, 450px"
               className="grain h-full w-full opacity-55"
               alt="Architectural monoliths against an overcast sky"
             />
@@ -69,7 +71,7 @@ export default function AboutView() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Btn onClick={() => openContact()}>Work with us</Btn>
-                <Btn tone="light" href="/#work">
+                <Btn tone="light" href="/products">
                   View our work
                 </Btn>
               </div>

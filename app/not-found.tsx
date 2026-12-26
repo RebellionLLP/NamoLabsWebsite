@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
@@ -17,7 +20,7 @@ export default function NotFound() {
             <Link href="/" className="label inline-flex h-9 items-center gap-6 bg-rb px-3 text-white hover:bg-char">
               Back to home →
             </Link>
-            <Link href="/#contact" className="label inline-flex h-9 items-center gap-6 bg-char px-3 text-white hover:bg-rb">
+            <Link href="/contact" className="label inline-flex h-9 items-center gap-6 bg-char px-3 text-white hover:bg-rb">
               Contact us →
             </Link>
           </div>

@@ -2,10 +2,13 @@ import Menu from "@/components/site/Menu";
 import Footer from "@/components/site/Footer";
 import ContactDrawer from "@/components/site/ContactDrawer";
 import Motion from "@/components/site/Motion";
+import JsonLd from "@/components/site/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/seo";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <Motion>
+      <JsonLd graph={[organizationSchema, websiteSchema]} />
       <div className="site min-h-screen overflow-x-clip">
         <a
           href="#content"

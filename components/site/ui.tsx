@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { paintPlate } from "@/lib/plates";
+import { useRef, type ReactNode } from "react";
 import type { Plate as PlateKind } from "@/lib/site-content";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
@@ -72,7 +71,7 @@ export function Lines({
 }: {
   lines: string[];
   className?: string;
-  as?: "h1" | "h2" | "h3" | "p";
+  as?: "h1" | "h2" | "h3" | "p" | "span";
   delay?: number;
   id?: string;
 }) {
@@ -88,7 +87,8 @@ export function Lines({
             animate={inView ? { y: "0%" } : undefined}
             transition={{ duration: 0.9, ease: EASE, delay: delay + i * 0.08 }}
           >
-            {l}
+            {/* Trailing space keeps words apart when the heading is read as plain text. */}
+            {i < lines.length - 1 ? `${l} ` : l}
           </motion.span>
         </span>
       ))}
@@ -120,39 +120,73 @@ export function Reveal({
   );
 }
 
-// A generated monochrome image. Painted after first render so it never blocks the page.
+// The files behind a plate, pre-rendered by scripts/render-plates.mjs.
+export function plateSources(kind: PlateKind, seed: number, w: number, h: number) {
+  const base = `/plates/${kind}-${seed}-${w}x${h}`;
+  return { src: `${base}.webp`, srcSet: `${base}-half.webp ${w / 2}w, ${base}.webp ${w}w` };
+}
+
+// A generated monochrome image. `priority` is for the one at the top of a page.
 export function Plate({
   kind,
-  seed = 1,
-  w = 1200,
-  h = 800,
+  seed,
+  w,
+  h,
   className = "",
   alt = "",
+  sizes = "100vw",
+  priority = false,
 }: {
   kind: PlateKind;
-  seed?: number;
-  w?: number;
-  h?: number;
+  seed: number;
+  w: number;
+  h: number;
   className?: string;
   alt?: string;
+  sizes?: string;
+  priority?: boolean;
 }) {
-  const [src, setSrc] = useState<string | null>(null);
-  useEffect(() => {
-    let alive = true;
-    const run = () => alive && setSrc(paintPlate(kind, seed, w, h));
-    const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
-    if (ric) ric(run);
-    else setTimeout(run, 30);
-    return () => {
-      alive = false;
-    };
-  }, [kind, seed, w, h]);
   return (
-    <div className={`relative overflow-hidden bg-[#9a9a9a] ${className}`} role={alt ? "img" : undefined} aria-label={alt || undefined}>
-      {src && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" aria-hidden className="absolute inset-0 h-full w-full animate-[fadeIn_0.8s_ease-out] object-cover" />
-      )}
+    <div className={`relative overflow-hidden bg-[#9a9a9a] ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        {...plateSources(kind, seed, w, h)}
+        sizes={sizes}
+        width={w}
+        height={h}
+        alt={alt}
+        decoding="async"
+        {...(priority ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
     </div>
+  );
+}
+
+// A service photo filling its frame. Plain <img> with prepared sizes: the
+// Cloudflare build does not resize images for next/image.
+export function ServicePhoto({
+  src,
+  focus,
+  sizes,
+  className = "",
+}: {
+  src: string;
+  focus: string;
+  sizes: string;
+  className?: string;
+}) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      srcSet={`${src.replace(".webp", "-800.webp")} 800w, ${src} 1536w`}
+      sizes={sizes}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      className={`absolute inset-0 h-full w-full object-cover ${className}`}
+      style={{ objectPosition: focus }}
+    />
   );
 }

@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { CONTACT_EMAIL, TAGLINE, menu, sectors } from "@/lib/site-content";
-import { Arrow, EASE, openContact } from "./ui";
+import { Arrow, openContact } from "./ui";
 
 // Floating Menu and Contact buttons (top-right, as in the reference) plus the
 // full-screen menu they open.
@@ -55,19 +54,18 @@ export default function Menu() {
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="site-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            className="fixed inset-0 z-[60] overflow-y-auto bg-char text-white"
-            initial={{ clipPath: "inset(0 0 100% 0)" }}
-            animate={{ clipPath: "inset(0 0 0% 0)" }}
-            exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.8, ease: EASE }}
-          >
+      {/* Always rendered, so the main navigation is in the server HTML. While
+          closed, visibility:hidden keeps it out of the tab order and away
+          from screen readers. */}
+      <div
+        id="site-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        className={`fixed inset-0 z-[60] overflow-y-auto bg-char text-white [transition:clip-path_800ms_cubic-bezier(0.16,1,0.3,1),visibility_0s] motion-reduce:!delay-0 ${
+          open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)] [transition-delay:0s,800ms]"
+        }`}
+      >
             <div className="flex min-h-full flex-col px-5 pb-8 pt-5 md:px-8 md:pt-8">
               <div className="flex items-start justify-between">
                 <Link href="/" onClick={() => setOpen(false)} aria-label="Rebellion home">
@@ -103,11 +101,12 @@ export default function Menu() {
                           </>
                         );
                         return (
-                          <motion.li
+                          <li
                             key={l.label}
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.7, ease: EASE, delay: 0.3 + gi * 0.08 + i * 0.04 }}
+                            className={`transition duration-700 ease-expo motion-reduce:!delay-0 ${
+                              open ? "translate-y-0 opacity-100" : "translate-y-[30px] opacity-0"
+                            }`}
+                            style={{ transitionDelay: open ? `${300 + gi * 80 + i * 40}ms` : "0ms" }}
                           >
                             {l.external ? (
                               <a href={l.href} target="_blank" rel="noopener noreferrer" className={cls} onClick={() => setOpen(false)}>
@@ -118,7 +117,7 @@ export default function Menu() {
                                 {inner}
                               </Link>
                             )}
-                          </motion.li>
+                          </li>
                         );
                       })}
                     </ul>
@@ -136,9 +135,7 @@ export default function Menu() {
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
     </>
   );
 }
