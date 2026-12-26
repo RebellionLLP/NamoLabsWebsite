@@ -9,18 +9,39 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    // Legacy namolabs.in pages (Namo Labs era). namolabs.in 301s every path to
-    // the same path on rebellionllp.com; these map the old pages that no longer
-    // exist to the closest current page so Google can transfer them.
     return [
-      { source: '/apply', destination: '/about', permanent: true },
-      { source: '/careers/:path*', destination: '/about', permanent: true },
-      { source: '/team', destination: '/about', permanent: true },
-      { source: '/contact', destination: '/', permanent: true },
+      // One canonical host. "/" needs its own rule: OpenNext leaves an empty
+      // ":path*" unreplaced in the destination.
+      {
+        source: "/",
+        has: [{ type: "host", value: "www.rebellionllp.com" }],
+        destination: "https://rebellionllp.com",
+        permanent: true,
+      },
+      {
+        source: "/:path+",
+        has: [{ type: "host", value: "www.rebellionllp.com" }],
+        destination: "https://rebellionllp.com/:path+",
+        permanent: true,
+      },
+      // Old namolabs.in pages. That domain 301s every path to the same path
+      // here; each one goes to its closest current page. Old pages with no
+      // equivalent return 404 so Google drops them.
+      { source: "/apply", destination: "/careers", permanent: true },
+      { source: "/career", destination: "/careers", permanent: true },
+      { source: "/careers/:path+", destination: "/careers", permanent: true },
+      { source: "/team", destination: "/about", permanent: true },
+      { source: "/research/:path+", destination: "/research", permanent: true },
+      { source: "/contact/:path+", destination: "/contact", permanent: true },
     ];
   },
   async headers() {
     return [
+      // Internal tools stay out of search results.
+      ...["/admin/:path*", "/task"].map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      })),
       // Security headers for all routes
       {
         source: "/(.*)",

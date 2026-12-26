@@ -1,17 +1,21 @@
-import type { Metadata } from "next";
+import JsonLd from "@/components/site/JsonLd";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 import AboutView from "@/components/site/AboutView";
 
-const BASE_URL = "https://rebellionllp.com";
-
-export const metadata: Metadata = {
+const page = {
   title: "About Us",
   description:
-    "Rebellion is a technology services and product company founded in 2023 in Tamil Nadu, India, working across fintech, climate, blockchain, payments and research.",
-  alternates: {
-    canonical: `${BASE_URL}/about`,
-  },
+    "Rebellion LLP is a technology services and product company founded in 2023 in Tamil Nadu, India. Meet the principles and practices behind TierraTrace and BluPay.",
+  path: "/about",
 };
 
+export const metadata = pageMetadata(page);
+
 export default function AboutPage() {
-  return <AboutView />;
+  return (
+    <>
+      <JsonLd graph={pageSchema({ ...page, name: page.title, type: "AboutPage" })} />
+      <AboutView />
+    </>
+  );
 }

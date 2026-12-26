@@ -65,6 +65,7 @@ export default function Principles() {
                             seed={40 + i}
                             w={520}
                             h={520}
+                            sizes="208px"
                             className="grain h-44 w-44 [clip-path:polygon(0_0,100%_0,100%_100%,14%_100%,0_88%)] md:h-48 md:w-52"
                           />
                         </motion.div>

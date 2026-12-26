@@ -113,6 +113,36 @@ body {
   outline-offset: 3px;
 }
 
+/* Deferred post-interaction form validation (:user-invalid with fallback class). */
+.site .field-error {
+  display: none;
+}
+.site :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b42318;
+}
+.site :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+}
+.site .checkbox-field:has(input:is(:user-invalid, .user-invalid-fallback)) + .field-error {
+  display: flex;
+}
+.site .checkbox-field input:is(:user-invalid, .user-invalid-fallback) {
+  outline: 2px solid #b42318;
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 html { scroll-behavior: smooth; }

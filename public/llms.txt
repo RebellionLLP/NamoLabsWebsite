@@ -1,8 +1,8 @@
-# Rebellion
+# Rebellion LLP
 
 > Driving Technology for mankind.
 
-Rebellion is a technology services and product company headquartered in India. We design, build and run technology across fintech, climate, blockchain, payments and research.
+Rebellion LLP, known as Rebellion, is a technology services and product company headquartered in India. We design, build and run technology across fintech, climate, blockchain, payments and research.
 
 ## Products
 
@@ -18,17 +18,20 @@ Rebellion is a technology services and product company headquartered in India. W
 
 ## Key Facts
 
-- Rebellion LLP (formerly Namo Labs, namolabs.in). Founded by Namoj PeriaKumar
+- Founded by Namoj PeriaKumar
 - Based in India; serving global clients
 - Contact: info@rebellionllp.com | +91 63811 41795
+- LinkedIn: https://www.linkedin.com/company/rebellion1
 - GitHub: https://github.com/RebellionLLP
 
 ## Key Pages
 
 - Homepage: https://rebellionllp.com
-- Services: https://rebellionllp.com/#services
-- Products and sectors: https://rebellionllp.com/#work
-- Principles: https://rebellionllp.com/#principles
-- Contact: https://rebellionllp.com/#contact
+- About: https://rebellionllp.com/about
+- Services: https://rebellionllp.com/services
+- Products: https://rebellionllp.com/products
+- Research: https://rebellionllp.com/research
+- Careers: https://rebellionllp.com/careers
+- Contact: https://rebellionllp.com/contact
 - Privacy: https://rebellionllp.com/privacy
 - Terms: https://rebellionllp.com/terms

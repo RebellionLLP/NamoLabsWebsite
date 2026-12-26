@@ -1,10 +1,9 @@
 "use client";
 
 import { motion, useMotionValue } from "framer-motion";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/site-content";
-import { Arrow, EASE, Lines, Reveal } from "./ui";
+import { Arrow, Btn, EASE, Lines, Reveal, ServicePhoto } from "./ui";
 
 type Service = (typeof services)[number];
 
@@ -32,13 +31,11 @@ function Card({
         aria-pressed={on}
         className="cut group relative flex aspect-[0.86] flex-col overflow-hidden bg-concrete p-5 text-left md:p-6"
       >
-        <Image
+        <ServicePhoto
           src={s.image}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 78vw"
-          className="object-cover transition-transform duration-[1200ms] ease-expo group-hover:scale-105"
-          style={{ objectPosition: s.focus }}
+          focus={s.focus}
+          sizes="(min-width: 1024px) 40vw, (min-width: 640px) 70vw, 400px"
+          className="transition-transform duration-[1200ms] ease-expo group-hover:scale-105"
         />
         {/* Orange wash on the active card, fading the photo toward the brand colour */}
         <span
@@ -68,6 +65,9 @@ function Intro({ className = "", id }: { className?: string; id?: string }) {
         <p className="max-w-[320px] text-[11.5px] leading-[1.65] text-char">
           End-to-end technology services, from discovery and research to launch and long-term support.
         </p>
+        <Btn href="/services" className="mt-6">
+          All services
+        </Btn>
       </Reveal>
     </div>
   );

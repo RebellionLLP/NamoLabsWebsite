@@ -1,13 +1,20 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/seo";
 
-const BASE_URL = 'https://rebellionllp.com';
+// Date each page's content last changed. Update it when you edit the page:
+// Google ignores lastmod when it does not match real changes.
+const pages: [path: string, lastModified: string][] = [
+  ["/", "2026-12-26"],
+  ["/about", "2026-12-26"],
+  ["/services", "2026-12-26"],
+  ["/products", "2026-12-26"],
+  ["/research", "2026-12-26"],
+  ["/careers", "2026-12-26"],
+  ["/contact", "2026-12-26"],
+  ["/privacy", "2026-07-23"],
+  ["/terms", "2026-07-23"],
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    { url: BASE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${BASE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${BASE_URL}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-  ];
+  return pages.map(([path, lastModified]) => ({ url: absoluteUrl(path), lastModified }));
 }
