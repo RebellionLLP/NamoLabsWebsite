@@ -5,7 +5,7 @@ import AboutView from "@/components/site/AboutView";
 const page = {
   title: "About Us",
   description:
-    "Rebellion LLP is a technology services and product company founded in 2023 in Tamil Nadu, India. Meet the principles and practices behind TierraTrace and BluPay.",
+    "Rebellion LLP is a technology services and product company founded in 2026 in Tamil Nadu, India. Meet the principles and practices behind TierraTrace and BluPay.",
   path: "/about",
 };
 

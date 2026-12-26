@@ -7,7 +7,7 @@ export const CONTACT_EMAIL = "info@rebellionllp.com";
 export const CONTACT_PHONE = "+91 63811 41795";
 export const CONTACT_PHONE_HREF = "+916381141795";
 export const LOCATION = "Tamil Nadu, IN";
-export const FOUNDED = "2023";
+export const FOUNDED = "2026";
 
 export type Plate = "monolith" | "contour" | "signal" | "chain" | "ledger" | "lab" | "towers" | "grid";
 
@@ -23,7 +23,7 @@ export const sectors = [
 export const stats = [
   { value: 2, digits: 2, label: "Products in our portfolio" },
   { value: 5, digits: 2, label: "Sectors we build for" },
-  { value: 2023, digits: 4, label: "Year we were founded" },
+  { value: Number(FOUNDED), digits: 4, label: "Year we were founded" },
   { text: "IN", label: "Headquartered in India" },
 ];
 
