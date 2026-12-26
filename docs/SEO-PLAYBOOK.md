@@ -42,7 +42,7 @@ Use this block word for word everywhere:
 
 ### This week: fix what already exists
 
-- [ ] **LinkedIn** (linkedin.com/company/rebellion1). Public data still shows the website as namolabs.in and the founding year as 2026; this site says 2023. Set the website, confirm the year, and correct the address (postcode 629403 is not in Chennai). Add "Rebellion LLP" to the first line of About. If it is available, claim the custom address `rebellion-llp`, then update `socials` in `lib/site-content.ts`.
+- [ ] **LinkedIn** (linkedin.com/company/rebellion1). Public data still shows the website as namolabs.in. Set the website and correct the address (postcode 629403 is not in Chennai). Add "Rebellion LLP" to the first line of About. If it is available, claim the custom address `rebellion-llp`, then update `socials` in `lib/site-content.ts`.
 - [ ] **LinkedIn, team.** Everyone lists Rebellion as their employer by choosing the company page, not by typing the name.
 - [ ] **TierraTrace LinkedIn page and tierratrace.in.** Say "TierraTrace by Rebellion" and link to https://rebellionllp.com/products.
 - [ ] **GitHub** (github.com/RebellionLLP). The public email is still info@namolabs.in and the website is blank. Fix both, add the description, and verify the domain.
